@@ -15,19 +15,17 @@ class ManualProductEntrySteps {
    
     @Given("I am on the product entry screen")
     def navigateToProductEntry() {
-        WebUI.openBrowser('')
-        WebUI.navigateToUrl('http://localhost:5173/')
-        WebUI.setText(findTestObject('Page_SmartPantry/input_Email'), 'teste2@teste.com')
-        WebUI.setEncryptedText(findTestObject('Page_SmartPantry/input_Palavra-passe'), 'crC3rOCPCmDOluLPEw3lcQ==')
-        WebUI.click(findTestObject('Page_SmartPantry/button_Entrar'))
-        WebUI.click(findTestObject('Page_SmartPantry/button_Adicionar produto'))
-    }
+        WebUI.openBrowser(null)
+        WebUI.navigateToUrl("http://localhost:5173/")
+        WebUI.setText(findTestObject('Page_SmartPantry/input_Nome do perfil'), 'Teste')
+        WebUI.click(findTestObject('Page_SmartPantry/button_Comear'))
+  }
 
     
     @And("the camera is blocked or the product is not listed")
     def productNotListed() {
+        WebUI.click(findTestObject('Page_SmartPantry/button_Adicionar produto'))
         WebUI.click(findTestObject('Page_SmartPantry/button_Digitalizar cdigo de barras'))
-        // O "Assert Element Present" traduz-se para verifyElementPresent no Katalon
         WebUI.verifyElementPresent(findTestObject('Page_SmartPantry/p_Produto no encontrado no catlogo. Introduz o'), 5)
     }
 
