@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Runs the SMAR-101 remove pantry item BDD feature.</description>
+   <name>RunSMAR101Feature</name>
+   <tag></tag>
+   <comment></comment>
+   <origin>STUDIOASSIST</origin>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>3248dbce-e539-4d9b-9ae9-11a24daac35e</testCaseGuid>
+</TestCaseEntity>
