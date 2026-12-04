@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//h2[normalize-space() = &apos;Refeição concluída!&apos;]</value>
+         <value>//h2[normalize-space() = &apos;Meal complete!&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -38,7 +38,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//h2[normalize-space() = &apos;Refeição concluída!&apos;]</value>
+      <value>//h2[normalize-space() = &apos;Meal complete!&apos;]</value>
       <webElementGuid>b059e370-64ad-4837-8fef-99786ae9db1a</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -46,7 +46,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//h2[normalize-space() = &apos;Refeição concluída!&apos;]</value>
+      <value>//h2[normalize-space() = &apos;Meal complete!&apos;]</value>
       <webElementGuid>3df3fc86-eea2-408b-9b60-41c257bd2412</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

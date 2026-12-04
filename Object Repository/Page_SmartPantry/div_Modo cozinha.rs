@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//div[@role = &apos;dialog&apos; and @aria-label = &apos;Modo cozinha&apos;]</value>
+         <value>//div[@role = &apos;dialog&apos; and @aria-label = &apos;Cook mode&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -54,7 +54,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//div[@role = &apos;dialog&apos; and @aria-label = &apos;Modo cozinha&apos;]</value>
+      <value>//div[@role = &apos;dialog&apos; and @aria-label = &apos;Cook mode&apos;]</value>
       <webElementGuid>b4b708c9-7849-4fd6-8d5c-00b5a996cfd3</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -62,7 +62,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//div[@role = &apos;dialog&apos; and @aria-label = &apos;Modo cozinha&apos;]</value>
+      <value>//div[@role = &apos;dialog&apos; and @aria-label = &apos;Cook mode&apos;]</value>
       <webElementGuid>713dea69-0a07-4178-b84f-ac569a5b0ed9</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

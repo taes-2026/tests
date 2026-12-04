@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[@aria-label = &apos;Sair do modo cozinha&apos;]</value>
+         <value>//button[@aria-label = &apos;Exit cook mode&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -46,7 +46,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//button[@aria-label = &apos;Sair do modo cozinha&apos;]</value>
+      <value>//button[@aria-label = &apos;Exit cook mode&apos;]</value>
       <webElementGuid>a4c92202-4bf1-46dd-974e-8cf597c058da</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -54,7 +54,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[@aria-label = &apos;Sair do modo cozinha&apos;]</value>
+      <value>//button[@aria-label = &apos;Exit cook mode&apos;]</value>
       <webElementGuid>ea3d2fa1-0f9e-4ce0-9dec-a01382dc9927</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>
