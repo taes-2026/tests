@@ -17,8 +17,8 @@ import org.openqa.selenium.WebElement
  * SMAR-58 - alert dialog for finished cooking timers.
  *
  * The cook mode renders TimerAlert.vue for every finished timer: a role=alertdialog
- * overlay with one list entry per finished timer, a Repetir button per entry and a
- * single OK, continuar dismiss button. The cooking guide navigation steps live in
+ * overlay with one list entry per finished timer, a Restart button per entry and a
+ * single OK, continue dismiss button. The cooking guide navigation steps live in
  * StepTimers.groovy (SMAR-57) and are reused here.
  */
 class TimerAlert {
@@ -143,8 +143,8 @@ class TimerAlert {
             KeywordUtil.markFailedAndStop('Expected a new timer row for step ' + stepNumber + ', found ' + rows.size() + ' row(s)')
         }
         String meta = rowMeta(rows.get(rows.size() - 1))
-        if (!meta.contains('Passo ' + stepNumber)) {
-            KeywordUtil.markFailedAndStop('The new timer shows ' + meta + ', expected Passo ' + stepNumber)
+        if (!meta.contains('Step ' + stepNumber)) {
+            KeywordUtil.markFailedAndStop('The new timer shows ' + meta + ', expected Step ' + stepNumber)
         }
     }
 
@@ -193,7 +193,7 @@ class TimerAlert {
             KeywordUtil.markFailedAndStop('The timer alert aria-modal is ' + ariaModal + ', expected true')
         }
         String title = WebUI.getText(testObject('h2_Timer alert title')).trim()
-        if (title != 'Tempo terminado!') {
+        if (title != "Time's up!") {
             KeywordUtil.markFailedAndStop('The timer alert title is ' + title)
         }
         WebUI.verifyElementVisible(testObject('p_Timer alert description'))
@@ -201,7 +201,7 @@ class TimerAlert {
         WebUI.verifyElementPresent(testObject('button_Repetir temporizador'), 5)
 
         String dismissText = WebUI.getText(testObject('button_OK continuar')).trim()
-        if (dismissText != 'OK, continuar') {
+        if (dismissText != 'OK, continue') {
             KeywordUtil.markFailedAndStop('The dismiss button reads ' + dismissText)
         }
     }
@@ -215,7 +215,7 @@ class TimerAlert {
         rememberTimerOfRow(rows.get(0))
 
         String description = WebUI.getText(testObject('p_Timer alert description')).trim()
-        if (description != 'Um temporizador chegou ao fim.') {
+        if (description != 'One timer has finished.') {
             KeywordUtil.markFailedAndStop('The timer alert description is ' + description)
         }
 
@@ -235,7 +235,7 @@ class TimerAlert {
     @Then("the timer alert is gone and the finished timer is removed")
     def alertGoneAndTimerRemoved() {
         WebUI.verifyElementNotPresent(testObject('div_Timer alert'), 5)
-        WebUI.verifyTextNotPresent('Tempo terminado', false)
+        WebUI.verifyTextNotPresent("Time's up!", false)
         int rows = timerRows().size()
         if (rows > 0) {
             KeywordUtil.markFailedAndStop('The finished timer is still in the timer panel (' + rows + ' row(s))')
@@ -274,7 +274,7 @@ class TimerAlert {
         if (parts.isEmpty() || !parts[0].contains(lastFinishedLabel)) {
             KeywordUtil.markFailedAndStop('The restarted timer lost its label: ' + rowMeta(rows.get(0)))
         }
-        if (lastFinishedStep > 0 && !rowMeta(rows.get(0)).contains('Passo ' + lastFinishedStep)) {
+        if (lastFinishedStep > 0 && !rowMeta(rows.get(0)).contains('Step ' + lastFinishedStep)) {
             KeywordUtil.markFailedAndStop('The restarted timer lost its step: ' + rowMeta(rows.get(0)))
         }
 
@@ -300,7 +300,7 @@ class TimerAlert {
         }
 
         String description = WebUI.getText(testObject('p_Timer alert description')).trim()
-        if (description != 'Temporizadores chegaram ao fim.') {
+        if (description != 'Timers have finished.') {
             KeywordUtil.markFailedAndStop('The timer alert description is ' + description)
         }
 
@@ -334,7 +334,7 @@ class TimerAlert {
         WebUI.verifyElementVisible(testObject('div_Timer alert'))
 
         String description = WebUI.getText(testObject('p_Timer alert description')).trim()
-        if (description != 'Um temporizador chegou ao fim.') {
+        if (description != 'One timer has finished.') {
             KeywordUtil.markFailedAndStop('The timer alert description is ' + description)
         }
 
