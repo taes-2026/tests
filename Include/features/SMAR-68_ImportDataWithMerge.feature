@@ -60,9 +60,9 @@ Feature: SMAR-68 Import app data with merge
     And I close the browser
 
     Examples:
-      | file                                 | error                                           |
-      | smartpantry-import-invalid.txt       | Seleciona um ficheiro JSON (.json).              |
-      | smartpantry-import-broken.json       | O ficheiro não contém JSON válido.               |
-      | smartpantry-import-other-app.json    | O ficheiro não é uma exportação do SmartPantry.  |
-      | smartpantry-import-wrong-version.json| Versão de exportação não suportada: 2.           |
-      | smartpantry-import-invalid-data.json | Os dados do ficheiro são inválidos               |
+      | file                                  | error                                  |
+      | smartpantry-import-invalid.txt        | Select a JSON file (.json).            |
+      | smartpantry-import-broken.json        | The file does not contain valid JSON.  |
+      | smartpantry-import-other-app.json     | The file is not a SmartPantry export.  |
+      | smartpantry-import-wrong-version.json | Unsupported export version: 2.         |
+      | smartpantry-import-invalid-data.json  | The file data is invalid               |

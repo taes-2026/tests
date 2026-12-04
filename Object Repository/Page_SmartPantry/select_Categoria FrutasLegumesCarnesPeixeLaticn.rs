@@ -7,15 +7,15 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//label[contains(., 'Categoria')]//select</value>
-      </entry>
-      <entry>
-         <key>BASIC</key>
-         <value>//*[(text() = 'FrutasLegumesCarnesPeixeLaticíniosMerceariaBebidasCongeladosOutros' or . = 'FrutasLegumesCarnesPeixeLaticíniosMerceariaBebidasCongeladosOutros')]</value>
+         <value>//label[contains(., 'Category')]//select</value>
       </entry>
       <entry>
          <key>CSS</key>
          <value>label:nth-child(2) select</value>
+      </entry>
+      <entry>
+         <key>BASIC</key>
+         <value>//*[(text() = 'FrutasLegumesCarnesPeixeLaticíniosMerceariaBebidasCongeladosOutros' or . = 'FrutasLegumesCarnesPeixeLaticíniosMerceariaBebidasCongeladosOutros')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
@@ -27,7 +27,7 @@
       <name>tag</name>
       <type>Main</type>
       <value>select</value>
-      <webElementGuid>9ed92e1e-25b6-42a5-8cf1-699c77d9ee62</webElementGuid>
+      <webElementGuid>e5103fec-9a63-4459-bf55-8ea04d571eb1</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
@@ -35,7 +35,7 @@
       <name>text</name>
       <type>Main</type>
       <value>FrutasLegumesCarnesPeixeLaticíniosMerceariaBebidasCongeladosOutros</value>
-      <webElementGuid>523c5d0a-fb35-4ca8-82e7-3dec0bcafa51</webElementGuid>
+      <webElementGuid>54ca5ef2-d73e-4d8e-9211-32e3b3fb7be2</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
@@ -43,7 +43,7 @@
       <name>parent</name>
       <type>Main</type>
       <value>md5.v1-a94b57530dbba72bd691a8e97b882860</value>
-      <webElementGuid>a40556f7-b23c-45db-b0e1-d1401c29a3d4</webElementGuid>
+      <webElementGuid>34930669-b609-47d7-b0ec-7b14b8651aff</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
@@ -51,15 +51,15 @@
       <name>xpath</name>
       <type>Main</type>
       <value>//label[contains(., 'Categoria')]//select</value>
-      <webElementGuid>a7616d92-48b5-455c-a0df-d734b27ebfb6</webElementGuid>
+      <webElementGuid>f31cd87f-11ac-40d0-aa31-f48df178805f</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//label[contains(., 'Categoria')]//select</value>
-      <webElementGuid>7a492e73-7e56-4b0c-84b6-cb3b35531219</webElementGuid>
+      <value>//label[contains(., 'Category')]//select</value>
+      <webElementGuid>fc07d023-dac8-4879-a466-d49450351683</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
       <isSelected>false</isSelected>
@@ -67,6 +67,6 @@
       <name>xpath:customAttributes</name>
       <type>Main</type>
       <value>//select[(text() = 'FrutasLegumesCarnesPeixeLaticíniosMerceariaBebidasCongeladosOutros' or . = 'FrutasLegumesCarnesPeixeLaticíniosMerceariaBebidasCongeladosOutros')]</value>
-      <webElementGuid>a2d4849a-bbaf-4a1c-82e5-926c084cf534</webElementGuid>
+      <webElementGuid>c5e20d54-0396-4d34-8d09-64140cff324c</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

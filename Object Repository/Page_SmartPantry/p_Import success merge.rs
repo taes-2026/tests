@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//p[@role='status' and contains(., 'adicionados aos dados atuais')]</value>
+         <value>//p[@role='status' and contains(., 'added to the current data')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
