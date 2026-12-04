@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//div[@role = &apos;progressbar&apos; and @aria-label = &apos;Progresso da receita&apos;]</value>
+         <value>//div[@role = &apos;progressbar&apos; and @aria-label = &apos;Recipe progress&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -54,7 +54,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//div[@role = &apos;progressbar&apos; and @aria-label = &apos;Progresso da receita&apos;]</value>
+      <value>//div[@role = &apos;progressbar&apos; and @aria-label = &apos;Recipe progress&apos;]</value>
       <webElementGuid>d96b0506-381d-495f-8f73-d3a947290e9c</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -62,7 +62,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//div[@role = &apos;progressbar&apos; and @aria-label = &apos;Progresso da receita&apos;]</value>
+      <value>//div[@role = &apos;progressbar&apos; and @aria-label = &apos;Recipe progress&apos;]</value>
       <webElementGuid>025dc2eb-0f5c-41eb-b770-ac7981953fff</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

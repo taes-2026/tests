@@ -88,6 +88,6 @@ class PantryAfterMeal {
 	@Then("I see the pantry warning")
 	def seeWarning() {
 
-		WebUI.verifyTextPresent('Estes ingredientes não foram descontados', false)
+		WebUI.verifyTextPresent('These ingredients were not deducted', false)
 	}
 }

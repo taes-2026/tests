@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//section[@aria-label = &apos;Resumo da refeição&apos;]</value>
+         <value>//section[@aria-label = &apos;Meal summary&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -38,7 +38,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//section[@aria-label = &apos;Resumo da refeição&apos;]</value>
+      <value>//section[@aria-label = &apos;Meal summary&apos;]</value>
       <webElementGuid>979bb606-6e0c-4dbc-a26b-3ebdc89f28ad</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -46,7 +46,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//section[@aria-label = &apos;Resumo da refeição&apos;]</value>
+      <value>//section[@aria-label = &apos;Meal summary&apos;]</value>
       <webElementGuid>7b35ee94-6ce8-4565-b216-c3976fdc2058</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>
