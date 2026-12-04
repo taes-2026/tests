@@ -39,7 +39,7 @@ class BarcodeProductLookup {
 
     @And('I can upload a barcode image or enter the product manually')
     def verifyFallbackOptions() {
-        WebUI.verifyTextPresent('Carregar imagem do código de barras', false)
+        WebUI.verifyTextPresent('Upload barcode image', false)
         WebUI.verifyElementVisible(findTestObject('Page_SmartPantry/button_Introduzir manualmente'))
         WebUI.verifyElementPresent(findTestObject('Page_SmartPantry/input_product barcode image'), 5)
     }
@@ -52,6 +52,20 @@ class BarcodeProductLookup {
         if (!new File(filePath).isFile()) {
             KeywordUtil.markFailedAndStop("Barcode fixture not found: ${filePath}")
         }
+
+        // Quagga draws the image on a 2D canvas and reads the pixels back. On
+        // machines where Chrome uses a GPU-accelerated canvas, the readback is
+        // empty and every scan reports "Could not read a barcode". Asking for a
+        // software canvas keeps the decode deterministic across environments.
+        WebUI.executeJavaScript(
+                'var original = HTMLCanvasElement.prototype.getContext;' +
+                        'HTMLCanvasElement.prototype.getContext = function (type, options) {' +
+                        '  if (type === "2d") {' +
+                        '    options = Object.assign({}, options, { willReadFrequently: true });' +
+                        '  }' +
+                        '  return original.call(this, type, options);' +
+                        '};',
+                null)
 
         // The input is visually hidden behind its label; Selenium can still set
         // the file, but making it visible keeps uploadFile deterministic.
@@ -109,7 +123,7 @@ class BarcodeProductLookup {
         WebUI.waitForElementVisible(findTestObject('Page_SmartPantry/p_barcode form notice'), 5)
         String notice = (WebUI.getText(findTestObject('Page_SmartPantry/p_barcode form notice')) ?: '').trim()
 
-        if (!notice.contains('Produto encontrado no catálogo')) {
+        if (!notice.contains('Product found in the catalogue')) {
             KeywordUtil.markFailedAndStop("Expected the catalog success notice, got '${notice}'")
         }
     }
@@ -149,6 +163,6 @@ class BarcodeProductLookup {
     def verifyAdjustedProductInPantry(String name, int quantity) {
         WebUI.waitForElementVisible(findTestObject('Page_SmartPantry/h1_Dashboard title'), 15)
         WebUI.verifyTextPresent('(?is).*' + Pattern.quote(name) + '.*', true)
-        WebUI.verifyTextPresent('(?is).*' + quantity + ' Unidade\\(s\\).*', true)
+        WebUI.verifyTextPresent('(?is).*' + quantity + ' Unit\\(s\\).*', true)
     }
 }
