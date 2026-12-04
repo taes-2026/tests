@@ -8,7 +8,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//input[@placeholder = 'Nome da nova coleção']</value>
+         <value>//input[@placeholder = 'New collection name']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

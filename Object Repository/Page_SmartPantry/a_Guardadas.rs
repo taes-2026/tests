@@ -8,7 +8,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//a[normalize-space() = 'Guardadas']</value>
+         <value>//a[normalize-space() = 'Saved']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

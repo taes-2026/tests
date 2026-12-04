@@ -17,9 +17,9 @@ import org.openqa.selenium.WebElement
  *
  * The timer presets, the timer panel and the finished alert are read from the
  * rendered page. The finished alert is asserted in a version tolerant way: the
- * SMAR-57 build renders the inline ".timer-banner" with a "Parar" button, while
- * later builds render the ".timer-alert" dialog with an "OK, continuar" button.
- * Both contain the text "Tempo terminado", so the scenario accepts either.
+ * SMAR-57 build renders the inline ".timer-banner" with a "Stop" button, while
+ * later builds render the ".timer-alert" dialog with an "OK, continue" button.
+ * Both contain the text "Time's up!", so the scenario accepts either.
  */
 class StepTimers {
 
@@ -156,7 +156,7 @@ class StepTimers {
     def seeTimerPresetsForCurrentStep() {
         WebUI.verifyElementVisible(testObject('aside_Temporizadores do passo'))
         String asideText = WebUI.getText(testObject('aside_Temporizadores do passo'))
-        if (!asideText.contains('Temporizadores')) {
+        if (!asideText.contains('Timers')) {
             KeywordUtil.markFailedAndStop("The timer panel of the step is missing its heading: '${asideText}'")
         }
 
@@ -204,8 +204,8 @@ class StepTimers {
         WebUI.waitForElementVisible(testObject('div_Timer'), 10)
 
         String meta = WebUI.getText(testObject('span_Timer meta')).trim()
-        if (!meta.contains(presetLabel) || !meta.contains("Passo ${presetStep}")) {
-            KeywordUtil.markFailedAndStop("The timer panel shows '${meta}', expected '${presetLabel} · Passo ${presetStep}'")
+        if (!meta.contains(presetLabel) || !meta.contains("Step ${presetStep}")) {
+            KeywordUtil.markFailedAndStop("The timer panel shows '${meta}', expected '${presetLabel} · Step ${presetStep}'")
         }
 
         String clock = WebUI.getText(testObject('span_Timer clock')).trim()
@@ -226,7 +226,7 @@ class StepTimers {
         }
 
         String meta = WebUI.getText(testObject('span_Timer meta')).trim()
-        if (!meta.contains(presetLabel) || !meta.contains("Passo ${presetStep}")) {
+        if (!meta.contains(presetLabel) || !meta.contains("Step ${presetStep}")) {
             KeywordUtil.markFailedAndStop("The timer panel shows '${meta}'")
         }
     }
@@ -235,7 +235,7 @@ class StepTimers {
     def timerKeepsRunning() {
         WebUI.verifyElementVisible(testObject('div_Temporizadores ativos'))
         String meta = WebUI.getText(testObject('span_Timer meta')).trim()
-        if (!meta.contains(presetLabel) || !meta.contains("Passo ${presetStep}")) {
+        if (!meta.contains(presetLabel) || !meta.contains("Step ${presetStep}")) {
             KeywordUtil.markFailedAndStop("The timer no longer belongs to step ${presetStep}: '${meta}'")
         }
         if (activeStepNumber() == presetStep) {
@@ -337,7 +337,7 @@ class StepTimers {
 
     @Then("I see the timer finished alert")
     def seeTimerFinishedAlert() {
-        WebUI.verifyTextPresent('Tempo terminado', false)
+        WebUI.verifyTextPresent("Time's up!", false)
 
         String clock = WebUI.getText(testObject('span_Timer clock')).trim()
         if (clock != '0:00') {
@@ -352,7 +352,7 @@ class StepTimers {
         boolean dialogVersion = WebUI.verifyElementPresent(testObject('div_Timer alert'), 2, FailureHandling.OPTIONAL)
         if (dialogVersion) {
             String alertText = WebUI.getText(testObject('div_Timer alert'))
-            if (!alertText.contains('Tempo terminado')) {
+            if (!alertText.contains("Time's up!")) {
                 KeywordUtil.markFailedAndStop("The timer alert shows '${alertText}'")
             }
             WebUI.verifyElementPresent(testObject('button_OK continuar'), 5)
@@ -375,7 +375,7 @@ class StepTimers {
 
     @Then("I see the timer finished alert is gone")
     def timerFinishedAlertIsGone() {
-        WebUI.verifyTextNotPresent('Tempo terminado', false)
+        WebUI.verifyTextNotPresent("Time's up!", false)
         WebUI.waitForElementNotPresent(testObject('div_Timer alert'), 5)
         WebUI.waitForElementNotPresent(testObject('div_Timer banner'), 5)
         WebUI.waitForElementNotPresent(testObject('div_Temporizadores ativos'), 5)

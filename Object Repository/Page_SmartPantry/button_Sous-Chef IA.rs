@@ -8,7 +8,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[normalize-space()='Sous-Chef (IA)']</value>
+         <value>//button[normalize-space()='Sous-Chef (AI)']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

@@ -83,13 +83,13 @@ class CookBook {
     def seeEmptySavedRecipesList() {
         WebUI.verifyElementVisible(testObject('h2_Receitas guardadas'))
         String summary = savedRecipesSummary()
-        if (summary != '0 receitas guardadas') {
+        if (summary != '0 saved recipes') {
             KeywordUtil.markFailedAndStop('The saved recipes summary reads ' + summary)
         }
         if (!savedRecipeTitles(2).isEmpty()) {
             KeywordUtil.markFailedAndStop('The saved recipes page lists recipes although nothing was saved')
         }
-        WebUI.verifyTextPresent('Ainda não guardaste receitas', false)
+        WebUI.verifyTextPresent("You haven't saved any recipes yet", false)
     }
 
     @When("I save the first recipe from the results")
@@ -108,7 +108,7 @@ class CookBook {
     def firstRecipeMarkedAsSaved() {
         WebUI.verifyElementAttributeValue(testObject('button_Bookmark do primeiro cartao'), 'aria-pressed', 'true', 10)
         String label = WebUI.getAttribute(testObject('button_Bookmark do primeiro cartao'), 'aria-label') ?: ''
-        if (!label.contains('Remover receita dos guardados')) {
+        if (!label.contains('Remove recipe from saved recipes')) {
             KeywordUtil.markFailedAndStop('The saved bookmark button is labelled ' + label)
         }
         String buttonClass = WebUI.getAttribute(testObject('button_Bookmark do primeiro cartao'), 'class') ?: ''
@@ -127,7 +127,7 @@ class CookBook {
     def seeOneSavedRecipe() {
         WebUI.verifyElementVisible(testObject('h2_Receitas guardadas'))
         String summary = savedRecipesSummary()
-        if (summary != '1 receita guardada') {
+        if (summary != '1 saved recipe') {
             KeywordUtil.markFailedAndStop('The saved recipes summary reads ' + summary)
         }
         List<String> titles = savedRecipeTitles(5)
@@ -166,7 +166,7 @@ class CookBook {
     def detailMarkedAsSaved() {
         WebUI.verifyElementAttributeValue(testObject('button_Bookmark do detalhe'), 'aria-pressed', 'true', 10)
         String label = WebUI.getAttribute(testObject('button_Bookmark do detalhe'), 'aria-label') ?: ''
-        if (!label.contains('Remover receita dos guardados')) {
+        if (!label.contains('Remove recipe from saved recipes')) {
             KeywordUtil.markFailedAndStop('The detail bookmark button is labelled ' + label)
         }
     }
@@ -223,7 +223,7 @@ class CookBook {
             KeywordUtil.markFailedAndStop('The saved recipe badges ' + badges + ' do not include ' + name)
         }
         String collectionsButton = WebUI.getText(testObject('button_Adicionar a colecao')).trim()
-        if (!collectionsButton.contains('Editar coleções')) {
+        if (!collectionsButton.contains('Edit collections')) {
             KeywordUtil.markFailedAndStop('The collections button still reads ' + collectionsButton)
         }
     }
@@ -298,7 +298,7 @@ class CookBook {
     def seeDuplicateCollectionError() {
         WebUI.verifyElementVisible(testObject('p_Erro colecao'))
         String error = WebUI.getText(testObject('p_Erro colecao')).trim()
-        if (error != 'Já existe uma coleção com esse nome.') {
+        if (error != 'A collection with that name already exists.') {
             KeywordUtil.markFailedAndStop('The collection error reads ' + error)
         }
     }
@@ -318,14 +318,14 @@ class CookBook {
             KeywordUtil.markFailedAndStop('After the reload the saved recipes are ' + titles)
         }
         String summary = savedRecipesSummary()
-        if (!summary.startsWith('1 receita guardada')) {
+        if (!summary.startsWith('1 saved recipe')) {
             KeywordUtil.markFailedAndStop('After the reload the saved recipes summary reads ' + summary)
         }
     }
 
     @Then("I see the empty collection message")
     def seeEmptyCollectionMessage() {
-        WebUI.verifyTextPresent('Nenhuma receita nesta coleção.', false)
+        WebUI.verifyTextPresent('No recipes in this collection.', false)
         if (!savedRecipeTitles(2).isEmpty()) {
             KeywordUtil.markFailedAndStop('The empty collection still lists saved recipes')
         }

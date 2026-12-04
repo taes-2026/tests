@@ -7,11 +7,11 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[contains(normalize-space(.), 'Anterior')]</value>
+         <value>//button[contains(normalize-space(.), 'Previous')]</value>
       </entry>
       <entry>
          <key>BASIC</key>
-         <value>//*[@type = 'button' and (text() = ' ← Anterior ' or . = ' ← Anterior ')]</value>
+         <value>//*[@type = 'button' and (text() = ' ← Previous ' or . = ' ← Previous ')]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -22,7 +22,7 @@
    <smartLocatorCollection>
       <entry>
          <key>SMART_LOCATOR</key>
-         <value>internal:role=button[name=&quot;← Anterior&quot;i]</value>
+         <value>internal:role=button[name=&quot;← Previous&quot;i]</value>
       </entry>
    </smartLocatorCollection>
    <smartLocatorEnabled>false</smartLocatorEnabled>
@@ -48,7 +48,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value> ← Anterior </value>
+      <value> ← Previous </value>
       <webElementGuid>2e2dbc4a-c88b-44b7-9e10-c329ac018023</webElementGuid>
    </webElementProperties>
    <webElementProperties>
@@ -88,7 +88,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[@type = 'button' and (text() = ' ← Anterior ' or . = ' ← Anterior ')]</value>
+      <value>//button[@type = 'button' and (text() = ' ← Previous ' or . = ' ← Previous ')]</value>
       <webElementGuid>f584ab87-5c30-4e33-8ef3-62ca2ab3f5eb</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -96,7 +96,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//button[contains(normalize-space(.), 'Anterior')]</value>
+      <value>//button[contains(normalize-space(.), 'Previous')]</value>
       <webElementGuid>85974008-0e31-4cac-bc38-18492891e53b</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -104,7 +104,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[contains(normalize-space(.), 'Anterior')]</value>
+      <value>//button[contains(normalize-space(.), 'Previous')]</value>
       <webElementGuid>4b14cff0-897e-4e40-892e-964ce0a877e8</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

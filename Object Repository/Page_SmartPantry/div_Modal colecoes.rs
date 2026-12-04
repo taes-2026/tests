@@ -8,7 +8,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//div[@role = 'dialog' and starts-with(@aria-label, 'Coleções')]</value>
+         <value>//div[@role = 'dialog' and starts-with(@aria-label, 'Collections')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

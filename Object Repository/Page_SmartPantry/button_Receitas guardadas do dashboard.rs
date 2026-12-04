@@ -8,7 +8,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[normalize-space() = 'Receitas guardadas']</value>
+         <value>//button[normalize-space() = 'Saved recipes']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

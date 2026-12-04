@@ -9,7 +9,7 @@ Feature: SMAR-52 Generate a recipe with the Sous-Chef
   deterministic testing provider), so the generated recipe is the same on
   every run and no Gemini call or API key is involved.
 
-  The recipes page may show "Erro ao obter receitas (402)" when the live
+  The recipes page may show "Could not fetch recipes (402)" when the live
   Spoonacular quota is exhausted; the Sous-Chef flow does not use those
   suggestions, so these scenarios still run.
 
@@ -18,7 +18,7 @@ Feature: SMAR-52 Generate a recipe with the Sous-Chef
 
   Scenario: The Sous-Chef lists the pantry ingredients
     Given I start the application with a clean pantry in the "http://localhost:5173/" url
-    And the pantry has the product "carrot" with quantity "2" and unit "Unidade(s)"
+    And the pantry has the product "carrot" with quantity "2" and unit "Unit(s)"
     And the pantry has the product "rice" with quantity "500" and unit "g"
     When I tap the Procurar receitas button
     And I open the Sous-Chef
@@ -29,7 +29,7 @@ Feature: SMAR-52 Generate a recipe with the Sous-Chef
 
   Scenario: Selecting every ingredient enables the generation
     Given I start the application with a clean pantry in the "http://localhost:5173/" url
-    And the pantry has the product "carrot" with quantity "2" and unit "Unidade(s)"
+    And the pantry has the product "carrot" with quantity "2" and unit "Unit(s)"
     And the pantry has the product "rice" with quantity "500" and unit "g"
     When I tap the Procurar receitas button
     And I open the Sous-Chef
@@ -41,7 +41,7 @@ Feature: SMAR-52 Generate a recipe with the Sous-Chef
   Scenario: Generating a recipe for the chosen doses
     Given the Sous-Chef service is running in test mode
     And I start the application with a clean pantry in the "http://localhost:5173/" url
-    And the pantry has the product "carrot" with quantity "2" and unit "Unidade(s)"
+    And the pantry has the product "carrot" with quantity "2" and unit "Unit(s)"
     And the pantry has the product "rice" with quantity "500" and unit "g"
     When I tap the Procurar receitas button
     And I open the Sous-Chef
@@ -49,7 +49,7 @@ Feature: SMAR-52 Generate a recipe with the Sous-Chef
     And I set the Sous-Chef doses to "4"
     And I ask the Sous-Chef to generate a recipe
     Then the Sous-Chef generated a recipe for "4" doses
-    And the generated recipe is the testing recipe "Salteado de carrot"
+    And the generated recipe is the testing recipe "Stir-fry with carrot"
     And I close the browser
 
   Scenario: The empty pantry is reported
@@ -62,7 +62,7 @@ Feature: SMAR-52 Generate a recipe with the Sous-Chef
 
   Scenario: Cancelling the Sous-Chef leaves the recipes page open
     Given I start the application with a clean pantry in the "http://localhost:5173/" url
-    And the pantry has the product "carrot" with quantity "2" and unit "Unidade(s)"
+    And the pantry has the product "carrot" with quantity "2" and unit "Unit(s)"
     When I tap the Procurar receitas button
     And I open the Sous-Chef
     And I cancel the Sous-Chef
