@@ -8,7 +8,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//div[@role='dialog'][not(@aria-label='Sous-Chef')][.//h3[normalize-space()='Ingredientes']]//ul[contains(@class,'stats')]/li[2]/strong</value>
+         <value>//div[@role='dialog'][not(@aria-label='Sous-Chef')][.//h3[normalize-space()='Ingredients']]//ul[contains(@class,'stats')]/li[2]/strong</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
