@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Runs the SMAR-62 skip pantry update BDD feature.</description>
+   <name>RunSMAR62Feature</name>
+   <tag>GenAI</tag>
+   <comment></comment>
+   <origin>STUDIOASSIST</origin>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>ae10e9fc-3e9d-4c02-a170-3f37facfb7d5</testCaseGuid>
+</TestCaseEntity>
