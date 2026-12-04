@@ -1,4 +1,3 @@
-
 @SMAR-65
 
 Feature: SMAR-65 Delete household profile
@@ -23,7 +22,7 @@ Feature: SMAR-65 Delete household profile
 	    And I open the settings
 	    And I delete the second profile
 	    And I go back to the household dashboard
-	    Then the dashboard shows the "Teste" profile with the "Omnívoro" diet
+	    Then the dashboard shows the "Teste" profile with the "Omnivore" diet
 	    And the profile selector offers exactly 1 profile
 	    And I close the browser
 
@@ -31,7 +30,7 @@ Feature: SMAR-65 Delete household profile
   	Scenario: The last profile cannot be deleted
 	    Given I start the application in the "http://localhost:5173/" url
 	    When I open the settings
-	    Then the first Eliminar button is disabled
+	    Then the first Delete button is disabled
 	    And I close the browser
 
     
@@ -40,7 +39,7 @@ Feature: SMAR-65 Delete household profile
 	    When I open the new profile form
 	    And I create the profile "Rui" with the "vegetarian" diet
 	    And I open the settings
-	    And I tap the first Eliminar button
+	    And I tap the first Delete button
 	    And I cancel the deletion
 	    Then the settings list 2 profiles
 	    And I close the browser
@@ -52,7 +51,7 @@ Feature: SMAR-65 Delete household profile
 	    And I create the profile "Rui" with the "vegetarian" diet
 	    And I open the settings
 	    And I delete the first profile
-	    And I reload the dashboard
 	    And I go back to the household dashboard
+	    And I reload the dashboard
 	    Then the profile selector offers exactly 1 profile
 	    And I close the browser

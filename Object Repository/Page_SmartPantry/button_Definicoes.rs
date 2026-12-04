@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//button[normalize-space()='Definições']</value>
+         <value>//button[normalize-space()='Settings']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

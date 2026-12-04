@@ -48,7 +48,7 @@ public class DeleteHouseholdProfile {
 		WebUI.click(findTestObject('Page_SmartPantry/a_Voltar definicoes'))
 	}
 	
-	@And('I tap the first Eliminar button')
+	@And('I tap the first Delete button')
 	def tapFirst() {
 		WebUI.click(findTestObject('Page_SmartPantry/button_Eliminar'))
 		WebUI.waitForAlert(5)
@@ -68,7 +68,7 @@ public class DeleteHouseholdProfile {
 	    WebUI.verifyEqual(count, expected)
 	}
 
-	@Then('the first Eliminar button is disabled')
+	@Then('the first Delete button is disabled')
 def firstIsDisabled() {
     WebUI.verifyElementAttributeValue(
         findTestObject('Page_SmartPantry/button_Eliminar'),

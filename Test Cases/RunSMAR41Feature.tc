@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Runs the SMAR-41 manual entry for an unlisted barcode BDD feature.</description>
+   <name>RunSMAR41Feature</name>
+   <tag>SMAR-41</tag>
+   <comment></comment>
+   <origin>STUDIOASSIST</origin>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>166a4113-58ae-40a5-8b36-aaf652b33846</testCaseGuid>
+</TestCaseEntity>

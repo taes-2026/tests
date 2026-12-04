@@ -6,12 +6,11 @@
    <elementGuidId>102c431e-e891-4d0b-998d-875ba662767f</elementGuidId>
    <selectorCollection>
       <entry>
-         <key>BASIC</key>
-         <value></value>
+         <key>XPATH</key>
+         <value>//button[contains(normalize-space(.), 'Merge with the current data')]</value>
       </entry>
       <entry>
-         <key>XPATH</key>
-         <value>//button[contains(normalize-space(.), 'Juntar aos dados atuais')]</value>
+         <key>BASIC</key>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

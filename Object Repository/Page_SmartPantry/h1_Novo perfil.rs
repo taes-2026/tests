@@ -8,7 +8,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//h1[normalize-space() = 'Novo perfil']</value>
+         <value>//h1[normalize-space() = 'New profile']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
