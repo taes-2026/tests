@@ -33,6 +33,7 @@ Feature: SMAR-55 Follow the recipe steps in cooking mode
     And I tap the Começar a cozinhar button
     And I go to the last step of the cooking guide
     And I tap the Concluir refeição button in the cooking guide
+    And I skip the pantry update
     Then I see the meal summary
     And I close the meal summary
     And I see the recipe details
