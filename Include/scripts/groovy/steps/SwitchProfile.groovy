@@ -94,7 +94,7 @@ class SwitchProfile {
         WebUI.waitForElementVisible(testObject('p_Bem-vindo'), 10)
 
         String welcome = WebUI.getText(testObject('p_Bem-vindo')).trim()
-        if (!welcome.contains('Bem-vindo, ' + name)) {
+        if (!welcome.contains('Welcome, ' + name)) {
             KeywordUtil.markFailedAndStop('The dashboard welcome reads ' + welcome + ', expected the profile ' + name)
         }
         if (!welcome.contains('(' + diet + ')')) {

@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[normalize-space()='Novo perfil']</value>
+         <value>//button[normalize-space()='New profile']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
