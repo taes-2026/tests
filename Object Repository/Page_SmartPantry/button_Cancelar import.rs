@@ -6,12 +6,11 @@
    <elementGuidId>7581eb47-ddea-4c35-b150-e0264ce2defb</elementGuidId>
    <selectorCollection>
       <entry>
-         <key>BASIC</key>
-         <value></value>
+         <key>XPATH</key>
+         <value>//div[@role='dialog']//button[normalize-space(.) = 'Cancel']</value>
       </entry>
       <entry>
-         <key>XPATH</key>
-         <value>//div[@role='dialog']//button[normalize-space(.) = 'Cancelar']</value>
+         <key>BASIC</key>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

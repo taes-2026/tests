@@ -31,7 +31,8 @@ public class ImportDataWithMerge {
 
 	@Then('I should see the existing and imported data')
 	def shouldSeeExistingAndImportedData() {
-		WebUI.waitForElementVisible(findTestObject('Page_SmartPantry/p_Import success merge'), 15)
+		WebUI.verifyElementPresent(findTestObject('Page_SmartPantry/p_Import success merge'), 10,
+				FailureHandling.STOP_ON_FAILURE)
 
 		WebUI.verifyTextPresent('Milk', false, FailureHandling.STOP_ON_FAILURE)
 		WebUI.verifyTextPresent('Teste', false, FailureHandling.STOP_ON_FAILURE)
@@ -42,8 +43,9 @@ public class ImportDataWithMerge {
 
 	@Then('I should see the import error {string}')
 	def shouldSeeImportError(String message) {
-		WebUI.waitForElementVisible(
-				findTestObject('Page_SmartPantry/p_Import error', [('message') : message]), 10)
+		WebUI.verifyElementPresent(
+				findTestObject('Page_SmartPantry/p_Import error', [('message') : message]), 10,
+				FailureHandling.STOP_ON_FAILURE)
 	}
 
 	@And('I should not see the import mode dialog')
