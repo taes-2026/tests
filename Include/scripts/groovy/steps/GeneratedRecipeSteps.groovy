@@ -23,7 +23,7 @@ class GeneratedRecipeSteps {
     }
 
     private static void verifyContains(String actual, String expected, String label) {
-        // Rendered text: CSS text-transform uppercases badges such as "EM DESPENSA".
+        // Rendered text: CSS text-transform uppercases badges such as "IN PANTRY".
         if (!actual.toLowerCase().contains(expected.toLowerCase())) {
             com.kms.katalon.core.util.KeywordUtil.markFailedAndStop(
                 label + " should contain '" + expected + "' but reads '" + actual + "'"
@@ -35,7 +35,7 @@ class GeneratedRecipeSteps {
     def summaryShown() {
         WebUI.verifyEqual(
             WebUI.getText(testObject('p_Sous-Chef receita resumo')).trim(),
-            'Receita gerada localmente em modo de testes.'
+            'Recipe generated locally in test mode.'
         )
     }
 
@@ -59,7 +59,7 @@ class GeneratedRecipeSteps {
     def ingredientOptional(String name) {
         String row = WebUI.getText(findTestObject('Page_SmartPantry/sous_chef_receita_ingrediente', [('name'): name])).trim()
 
-        verifyContains(row, 'opcional', 'The ' + name + ' ingredient row')
+        verifyContains(row, 'optional', 'The ' + name + ' ingredient row')
     }
 
     @Then('the generated recipe lists {string} preparation steps')
@@ -80,7 +80,7 @@ class GeneratedRecipeSteps {
         String counter = WebUI.getText(testObject('p_active_step_count')).trim().toLowerCase()
 
         // .step-count applies text-transform: uppercase, so compare case-insensitively.
-        verifyContains(counter, ('Passo ' + step + ' de ' + total).toLowerCase(), 'The cooking guide counter')
+        verifyContains(counter, ('Step ' + step + ' of ' + total).toLowerCase(), 'The cooking guide counter')
     }
 
     @Then('the generated cooking guide step mentions {string}')
