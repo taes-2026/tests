@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//*[self::a or self::button][contains(normalize-space(), 'Voltar')]</value>
+         <value>//*[self::a or self::button][contains(normalize-space(), 'Back')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
