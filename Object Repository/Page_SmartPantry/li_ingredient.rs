@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[contains(concat(' ', normalize-space(@class), ' '), ' ingredients ')]//li[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '${item}')]</value>
+         <value>//ul[contains(@class, 'ingredients')]//li[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '${item}')]</value>
       </entry>
       <entry>
          <key>CSS</key>
