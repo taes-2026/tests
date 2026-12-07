@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[normalize-space() = &apos;OK, continuar&apos;]</value>
+         <value>//button[normalize-space() = &apos;OK, continue&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>

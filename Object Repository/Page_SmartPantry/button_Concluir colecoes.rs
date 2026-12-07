@@ -8,7 +8,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//div[@role = 'dialog']//footer//button[normalize-space() = 'Concluir']</value>
+         <value>//div[@role = 'dialog']//footer//button[normalize-space() = 'Done']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

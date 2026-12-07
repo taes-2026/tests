@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <WebElementEntity>
    <description>Active timers panel of the cooking guide. It stays visible while the user moves through the recipe steps.</description>
-   <name>div_Temporizadores ativos</name>
+   <name>div_Active timers</name>
    <tag></tag>
    <elementGuidId>6edab1a6-1b35-4c57-9ea8-e12d131c603c</elementGuidId>
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//div[@role = &apos;group&apos; and @aria-label = &apos;Temporizadores ativos&apos;]</value>
+         <value>//div[@role = &apos;group&apos; and @aria-label = &apos;Active timers&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>

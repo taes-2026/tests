@@ -40,8 +40,8 @@ class RecipeGuide {
 
         String counter = WebUI.getText(testObject('p_active_step_count')).trim()
 
-        // The .step-count CSS applies text-transform: uppercase, so Selenium returns e.g. "PASSO 1 DE 5".
-        if (!counter.toLowerCase().startsWith(("Passo ${number} de ").toLowerCase())) {
+        // The .step-count CSS applies text-transform: uppercase, so Selenium returns e.g. "STEP 1 OF 5".
+        if (!counter.toLowerCase().startsWith(("Step ${number} of ").toLowerCase())) {
             KeywordUtil.markFailedAndStop("Expected the cooking guide on step ${number}, but it shows '${counter}'")
         }
 

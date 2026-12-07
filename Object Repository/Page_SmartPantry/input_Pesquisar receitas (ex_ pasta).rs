@@ -7,11 +7,11 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[@placeholder = 'Pesquisar receitas (ex: pasta)']</value>
+         <value>//*[@placeholder = 'Search recipes (e.g. pasta)']</value>
       </entry>
       <entry>
          <key>CSS</key>
-         <value>[placeholder=&quot;Pesquisar\ receitas\ \(ex\:\ pasta\)&quot;]</value>
+         <value>[placeholder=&quot;Search\ recipes\ \(e\.g\.\ pasta\)&quot;]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
@@ -38,7 +38,7 @@
       <matchCondition>equals</matchCondition>
       <name>placeholder</name>
       <type>Main</type>
-      <value>Pesquisar receitas (ex: pasta)</value>
+      <value>Search recipes (e.g. pasta)</value>
       <webElementGuid>3ef732b0-c648-4cef-8f4d-1d5fa7fe35e3</webElementGuid>
    </webElementProperties>
    <webElementProperties>
@@ -54,7 +54,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//*[@placeholder = 'Pesquisar receitas (ex: pasta)']</value>
+      <value>//*[@placeholder = 'Search recipes (e.g. pasta)']</value>
       <webElementGuid>23059bf6-1f42-42c3-9a87-84357908cb8d</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -62,7 +62,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//*[@placeholder = 'Pesquisar receitas (ex: pasta)']</value>
+      <value>//*[@placeholder = 'Search recipes (e.g. pasta)']</value>
       <webElementGuid>4e24f2a0-8852-4e74-9583-ee3bf04f78e8</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>

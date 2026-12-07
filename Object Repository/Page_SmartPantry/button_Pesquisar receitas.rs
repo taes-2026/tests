@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[normalize-space() = &apos;Pesquisar&apos;]</value>
+         <value>//button[normalize-space() = &apos;Search&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -46,7 +46,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Pesquisar</value>
+      <value>Search</value>
       <webElementGuid>7ed1079e-060e-4d8a-87ed-e78d5a5ca158</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -54,7 +54,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//button[normalize-space() = &apos;Pesquisar&apos;]</value>
+      <value>//button[normalize-space() = &apos;Search&apos;]</value>
       <webElementGuid>ad9a6204-b720-469a-8bab-3b76d09606ef</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -62,7 +62,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[normalize-space() = &apos;Pesquisar&apos;]</value>
+      <value>//button[normalize-space() = &apos;Search&apos;]</value>
       <webElementGuid>d2a3bb40-205c-427f-817b-78a601c74f9c</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

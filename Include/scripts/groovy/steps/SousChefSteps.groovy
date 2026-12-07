@@ -18,7 +18,7 @@ import java.net.http.HttpResponse
  * the ingredients it should use and generates a recipe through the local
  * recipe-generator API. The service must run with --test (testing provider);
  * the generation scenario checks /healthz and asserts the deterministic
- * "Salteado de <ingredient>" title and the testing-v1 model.
+ * "Stir-fry with <ingredient>" title and the testing-v1 model.
  */
 class SousChefSteps {
 
