@@ -98,6 +98,8 @@ class CommonSteps {
 	
 	@And("I tap selecionar items button")
 	def I_tap_selecionar_items_button(){
+		// The button is disabled while the recipes are loading
+		WebUI.waitForElementClickable(findTestObject('Page_SmartPantry/button_Select items'), 20)
 		WebUI.click(findTestObject('Page_SmartPantry/button_Select items'))
 	}
 	
