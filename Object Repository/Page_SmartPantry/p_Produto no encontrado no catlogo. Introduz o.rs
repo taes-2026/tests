@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>BASIC</key>
-         <value>//*[(text() = 'Produto não encontrado no catálogo. Introduz os dados manualmente.' or . = 'Produto não encontrado no catálogo. Introduz os dados manualmente.')]</value>
+         <value>//*[(text() = 'Product not found in the catalogue. Enter the details manually.' or . = 'Product not found in the catalogue. Enter the details manually.')]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -50,7 +50,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Produto não encontrado no catálogo. Introduz os dados manualmente.</value>
+      <value>Product not found in the catalogue. Enter the details manually.</value>
       <webElementGuid>ca49065e-7942-4d13-8349-ee48f55655a0</webElementGuid>
    </webElementProperties>
    <webElementProperties>
@@ -82,7 +82,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//p[(text() = 'Produto não encontrado no catálogo. Introduz os dados manualmente.' or . = 'Produto não encontrado no catálogo. Introduz os dados manualmente.')]</value>
+      <value>//p[(text() = 'Product not found in the catalogue. Enter the details manually.' or . = 'Product not found in the catalogue. Enter the details manually.')]</value>
       <webElementGuid>8dff3bc8-8416-431d-b6da-093c5aee318c</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

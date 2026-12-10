@@ -11,11 +11,11 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' secondary ')]</value>
+         <value>//button[normalize-space() = 'Enter manually']</value>
       </entry>
       <entry>
          <key>BASIC</key>
-         <value>//*[@type = 'button' and (text() = 'Introduzir manualmente' or . = 'Introduzir manualmente')]</value>
+         <value>//button[@type = 'button' and (text() = 'Enter manually' or . = 'Enter manually')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
@@ -50,7 +50,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Introduzir manualmente</value>
+      <value>Enter manually</value>
       <webElementGuid>08861be7-1046-4a75-87a5-4a29deffc1ce</webElementGuid>
    </webElementProperties>
    <webElementProperties>
@@ -66,7 +66,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' secondary ')]</value>
+      <value>//button[normalize-space() = 'Enter manually']</value>
       <webElementGuid>2efc5ee8-67c7-49be-b902-6acfdeab9bdc</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -74,7 +74,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' secondary ')]</value>
+      <value>//button[normalize-space() = 'Enter manually']</value>
       <webElementGuid>b1f174af-ed48-452b-ae06-d08646d74765</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -82,7 +82,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[@type = 'button' and (text() = 'Introduzir manualmente' or . = 'Introduzir manualmente')]</value>
+      <value>//button[@type = 'button' and (text() = 'Enter manually' or . = 'Enter manually')]</value>
       <webElementGuid>1ade64c6-22cd-416c-aa41-424d41ad3a8e</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>
