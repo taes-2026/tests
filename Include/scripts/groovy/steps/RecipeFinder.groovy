@@ -1,65 +1,58 @@
 package steps
 
-import static com.kms.katalon.core.checkpoint.CheckpointFactory.findCheckpoint
-import static com.kms.katalon.core.testcase.TestCaseFactory.findTestCase
-import static com.kms.katalon.core.testdata.TestDataFactory.findTestData
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
 
-import com.kms.katalon.core.annotation.Keyword
-import com.kms.katalon.core.checkpoint.Checkpoint
-import com.kms.katalon.core.checkpoint.CheckpointFactory
-import com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords as Mobile
 import com.kms.katalon.core.model.FailureHandling
-import com.kms.katalon.core.testcase.TestCase
-import com.kms.katalon.core.testcase.TestCaseFactory
-import com.kms.katalon.core.testdata.TestData
-import com.kms.katalon.core.testdata.TestDataFactory
-import com.kms.katalon.core.testobject.ObjectRepository
 import com.kms.katalon.core.testobject.TestObject
-import com.kms.katalon.core.webservice.keyword.WSBuiltInKeywords as WS
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
 
-import java.time.LocalDate
-
-import internal.GlobalVariable
-
-import org.openqa.selenium.WebElement
-import org.openqa.selenium.WebDriver
-import org.openqa.selenium.By
-
-import com.kms.katalon.core.mobile.keyword.internal.MobileDriverFactory
-import com.kms.katalon.core.webui.driver.DriverFactory
-
-import com.kms.katalon.core.testobject.RequestObject
-import com.kms.katalon.core.testobject.ResponseObject
-import com.kms.katalon.core.testobject.ConditionType
-import com.kms.katalon.core.testobject.TestObjectProperty
-
-import com.kms.katalon.core.mobile.helper.MobileElementCommonHelper
-import com.kms.katalon.core.util.KeywordUtil
-
-import com.kms.katalon.core.webui.exception.WebElementNotFoundException
-
 import io.cucumber.java.en.And
-import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
-import io.cucumber.java.en.When
-
-
 
 class RecipeFinder {
-	
+
 	@And("I select {string} in the menu")
-	def I_tap_selecionar_items_button(String item){
-		WebUI.click(findTestObject('Page_SmartPantry/span_item', [('item'): item]))
+	def selectItemInMenu(String item) {
+		TestObject pickerItem = testObject('span_Picker item', [('item') : item])
+		WebUI.verifyElementPresent(pickerItem, 10, FailureHandling.STOP_ON_FAILURE)
+		WebUI.click(pickerItem)
 	}
-	
+
 	@Then("I should see at least one recipe card")
-	def I_should_see_at_least_one_recipe_card(){
-		WebUI.verifyElementPresent(findTestObject('Page_SmartPantry/recipe_card'), 5)
+	def seeAtLeastOneRecipeCard() {
+		WebUI.verifyElementPresent(testObject('recipe_card'), 20, FailureHandling.STOP_ON_FAILURE)
 	}
-	
-	
-	
-	
+
+	@Then("I see {string} as a chosen ingredient")
+	def seeChosenIngredient(String item) {
+		WebUI.verifyElementPresent(testObject('button_Ingredient chip', [('item') : item.toLowerCase()]), 10,
+				FailureHandling.STOP_ON_FAILURE)
+	}
+
+	@Then("I do not see {string} as a chosen ingredient")
+	def doNotSeeChosenIngredient(String item) {
+		WebUI.verifyElementNotPresent(testObject('button_Ingredient chip', [('item') : item.toLowerCase()]), 10,
+				FailureHandling.STOP_ON_FAILURE)
+	}
+
+	@And("I clear the chosen ingredients")
+	def clearChosenIngredients() {
+		WebUI.waitForElementClickable(testObject('button_Clear ingredients'), 20)
+		WebUI.click(testObject('button_Clear ingredients'))
+	}
+
+	@Then("the use ingredients button is disabled")
+	def useIngredientsButtonIsDisabled() {
+		WebUI.verifyElementHasAttribute(testObject('button_Use_ingredient'), 'disabled', 5,
+				FailureHandling.STOP_ON_FAILURE)
+	}
+
+	@Then("I see that my pantry is empty")
+	def seePantryIsEmpty() {
+		WebUI.verifyElementPresent(testObject('p_Picker empty pantry'), 10, FailureHandling.STOP_ON_FAILURE)
+	}
+
+	private static TestObject testObject(String name, Map params = [:]) {
+		return findTestObject('Page_SmartPantry/' + name, params)
+	}
 }

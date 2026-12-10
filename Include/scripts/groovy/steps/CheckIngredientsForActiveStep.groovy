@@ -53,7 +53,7 @@ public class CheckIngredientsForActiveStep {
 	def goToStepWithoutIngredients() {
 		int maxSteps = 15
 		for (int i = 0; i < maxSteps; i++) {
-			if (WebUI.verifyElementPresent(findTestObject('Page_SmartPantry/p_Sem ingredientes especficos neste passo'), 1, FailureHandling.OPTIONAL)) {
+			if (WebUI.verifyElementPresent(findTestObject('Page_SmartPantry/p_Sem ingredientes especificos neste passo'), 1, FailureHandling.OPTIONAL)) {
 				return
 			}
 			if (!WebUI.verifyElementClickable(findTestObject('Page_SmartPantry/button_Seguinte'), FailureHandling.OPTIONAL)) {

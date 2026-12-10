@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' status ')]</value>
+         <value>//p[contains(@class, 'status') and normalize-space() = 'No recipes found.']</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -54,7 +54,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' status ')]</value>
+      <value>//p[contains(@class, 'status') and normalize-space() = 'No recipes found.']</value>
       <webElementGuid>0730ea2b-ce60-407e-abe7-d9bdc384b63e</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -62,7 +62,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' status ')]</value>
+      <value>//p[contains(@class, 'status') and normalize-space() = 'No recipes found.']</value>
       <webElementGuid>ce17c7aa-50fb-4fa5-928e-f7a64091d32f</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
