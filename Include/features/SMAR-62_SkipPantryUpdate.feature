@@ -6,8 +6,9 @@ Feature: SMAR-62 Skip the pantry update after a meal
   So that my stock stays untouched when the meal did not consume pantry items
 
   Background:
-    Given I start the application with an empty pantry in the "http://localhost:5173/" url
-    And the pantry contains the product "carrot" with quantity "100" and unit "Unit(s)"
+    Given I start the application with a clean pantry in the "http://localhost:5173/" url
+    And the pantry has 100 units of "carrot"
+    And the recipe catalogue has a Carrot Soup recipe
     When I tap the Search recipes button
     And I open the first recipe from the search results
     And I tap the Start cooking button

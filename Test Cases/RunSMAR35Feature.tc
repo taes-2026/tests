@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Runs the SMAR-35 create new food category BDD feature.</description>
+   <name>RunSMAR35Feature</name>
+   <tag></tag>
+   <comment></comment>
+   <origin>STUDIOASSIST</origin>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>3a9aac01-045f-4fdc-acb5-085ab48dc89c</testCaseGuid>
+</TestCaseEntity>

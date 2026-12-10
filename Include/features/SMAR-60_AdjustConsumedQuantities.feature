@@ -6,9 +6,10 @@ Feature: SMAR-60 Adjust the quantities consumed in a meal
   So that the pantry is only discounted by what I really consumed
 
   Background:
-    Given I start the application in the "http://localhost:5173/" url
-    And the pantry has the product "carrot" with quantity "100" and unit "Unidade(s)"
-    When I tap the Procurar receitas button
+    Given I start the application with a clean pantry in the "http://localhost:5173/" url
+    And the pantry has 100 units of "carrot"
+    And the recipe catalogue has a Carrot Soup recipe
+    When I tap the Search recipes button
     And I open the first recipe in the results
     And I tap the Começar a cozinhar button
     And I go to the last step of the cooking guide
@@ -22,7 +23,7 @@ Feature: SMAR-60 Adjust the quantities consumed in a meal
     When I confirm the consumed quantities
     Then I see the meal summary
     When I go to the dashboard
-    Then the pantry shows "carrot" with "98 Unidade(s)"
+    Then the pantry shows "carrot" with "98 Unit(s)"
     And I close the browser
 
   Scenario: Cancel the adjustment and keep the pantry untouched
@@ -31,7 +32,7 @@ Feature: SMAR-60 Adjust the quantities consumed in a meal
     And I cancel the consumed quantities
     Then I am still in the cooking guide
     When I go to the dashboard
-    Then the pantry shows "carrot" with "100 Unidade(s)"
+    Then the pantry shows "carrot" with "100 Unit(s)"
     And I close the browser
 
   Scenario: Step the quantity and restore the recipe quantities

@@ -134,7 +134,7 @@ class EditHouseholdProfileSteps {
 
         String message = WebUI.getText(testObject('p_Profile updated alert')).trim()
 
-        if (!message.contains('Perfil atualizado com sucesso')) {
+        if (!message.contains('Profile updated successfully')) {
             KeywordUtil.markFailedAndStop('The settings confirmation reads ' + message)
         }
     }
@@ -151,10 +151,14 @@ class EditHouseholdProfileSteps {
 
         String heading = WebUI.getText(testObject('h1_Profile not found')).trim()
 
-        if (heading != 'Perfil não encontrado') {
-            KeywordUtil.markFailedAndStop('The edit form shows the heading ' + heading + ', expected Perfil não encontrado')
+        if (heading != 'Profile not found') {
+            KeywordUtil.markFailedAndStop('The edit form shows the heading ' + heading + ', expected Profile not found')
         }
         WebUI.verifyElementVisible(testObject('p_Profile not found message'))
+        String description = WebUI.getText(testObject('p_Profile not found message')).trim()
+        if (!description.contains('no longer exists')) {
+            KeywordUtil.markFailedAndStop('The profile not found message reads ' + description)
+        }
     }
 
     private static void setProfileName(String name) {

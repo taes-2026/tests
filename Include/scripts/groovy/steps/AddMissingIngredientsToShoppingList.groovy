@@ -23,6 +23,7 @@ import org.openqa.selenium.WebElement
 class AddMissingIngredientsToShoppingList {
 
     private static int addedCount = 0
+    private static int expectedMissing = 0
     private static int itemsBeforeClear = 0
     private static String recipeTitle = ''
 
@@ -34,6 +35,11 @@ class AddMissingIngredientsToShoppingList {
         recipeTitle = (WebUI.getAttribute(testObject('div_Detalhe da receita'), 'aria-label') ?: '').trim()
         if (!recipeTitle) {
             KeywordUtil.markFailedAndStop('The recipe details do not expose the recipe title')
+        }
+
+        expectedMissing = missingPillCount()
+        if (expectedMissing < 1) {
+            KeywordUtil.markFailedAndStop('The recipe details do not report missing ingredients')
         }
     }
 
@@ -48,7 +54,7 @@ class AddMissingIngredientsToShoppingList {
     @Then('I see the shopping list confirmation')
     def seeShoppingListConfirmation() {
         String feedback = WebUI.getText(testObject('div_Shopping feedback')).trim()
-        def matcher = (feedback =~ /(\d+) ingrediente\(s\) adicionado\(s\) à lista de compras\./)
+        def matcher = (feedback =~ /(\d+) ingredient\(s\) added to the shopping list\./)
 
         if (!matcher.find()) {
             KeywordUtil.markFailedAndStop('The shopping list confirmation reads ' + feedback)
@@ -57,6 +63,9 @@ class AddMissingIngredientsToShoppingList {
         addedCount = Integer.parseInt(matcher.group(1))
         if (addedCount < 1) {
             KeywordUtil.markFailedAndStop('The recipe reported no added ingredients')
+        }
+        if (addedCount != expectedMissing) {
+            KeywordUtil.markFailedAndStop("The recipe reported ${expectedMissing} missing ingredient(s) but ${addedCount} were added")
         }
 
         WebUI.verifyElementPresent(testObject('a_Ver lista de compras'), 5)
@@ -67,7 +76,7 @@ class AddMissingIngredientsToShoppingList {
         WebUI.waitForElementVisible(testObject('div_Shopping feedback'), 10)
 
         String feedback = WebUI.getText(testObject('div_Shopping feedback')).trim()
-        if (!feedback.contains('Os ingredientes em falta já estão na lista de compras.')) {
+        if (!feedback.contains('The missing ingredients are already on the shopping list.')) {
             KeywordUtil.markFailedAndStop('The second add reads ' + feedback)
         }
     }
@@ -88,8 +97,8 @@ class AddMissingIngredientsToShoppingList {
         }
 
         WebUI.verifyElementVisible(testObject('span_Items count'))
-        String summary = WebUI.getText(testObject('span_Items count')).trim()
-        String expected = "${addedCount} por comprar de ${addedCount} no total"
+        String summary = WebUI.getText(testObject('span_Items count')).replaceAll('\\s+', ' ').trim()
+        String expected = "${addedCount} of ${addedCount} left to buy"
 
         if (!summary.startsWith(expected)) {
             KeywordUtil.markFailedAndStop('The shopping list summary reads ' + summary + ', expected ' + expected)
@@ -181,6 +190,20 @@ class AddMissingIngredientsToShoppingList {
 
     private static TestObject testObject(String name) {
         return findTestObject('Page_SmartPantry/' + name)
+    }
+
+    private static int missingPillCount() {
+        if (!WebUI.verifyElementPresent(testObject('span_Missing pill'), 2, FailureHandling.OPTIONAL)) {
+            return 0
+        }
+
+        String text = WebUI.getText(testObject('span_Missing pill')).trim()
+        def matcher = (text =~ /(\d+)/)
+        if (!matcher.find()) {
+            KeywordUtil.markFailedAndStop('The missing ingredients pill reads ' + text)
+        }
+
+        return Integer.parseInt(matcher.group(1))
     }
 
     private static List<WebElement> shoppingItems() {

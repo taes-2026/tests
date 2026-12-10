@@ -3,12 +3,15 @@ package steps
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
 
 import com.kms.katalon.core.configuration.RunConfiguration
+import com.kms.katalon.core.testobject.ConditionType
+import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.util.KeywordUtil
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
 
 import groovy.json.JsonSlurper
 
 import io.cucumber.java.en.And
+import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 
@@ -26,14 +29,38 @@ class UnlistedBarcodeSteps {
 
     private static final String PRODUCT_NAME = 'Unlisted oats test'
 
+    @Given('the public catalogue does not list the barcode {string}')
+    def mockUnlistedBarcode(String barcode) {
+        WebUI.executeJavaScript("""
+            (function () {
+                if (!window.__smar41Fetch) {
+                    window.__smar41Fetch = window.fetch;
+                    window.fetch = function (input, init) {
+                        const url = (input && input.url) ? input.url : String(input);
+                        if (url.indexOf('openfoodfacts.org') >= 0) {
+                            return Promise.resolve(new Response(JSON.stringify({ status: 0 }), {
+                                status: 404,
+                                headers: { 'Content-Type': 'application/json' }
+                            }));
+                        }
+                        return window.__smar41Fetch.apply(this, arguments);
+                    };
+                }
+            })();
+        """, null)
+    }
+
     @When('I upload the unlisted product barcode image {string}')
     def uploadUnlistedBarcodeImage(String imagePath) {
-        String filePath = RunConfiguration.getProjectDir() + File.separator +
-                imagePath.replace('/', File.separator)
+        File fixture = new File(RunConfiguration.getProjectDir(), imagePath)
 
-        if (!new File(filePath).isFile()) {
-            KeywordUtil.markFailedAndStop("Barcode fixture not found: ${filePath}")
+        if (!fixture.isFile()) {
+            KeywordUtil.markFailedAndStop("Barcode fixture not found: ${fixture.absolutePath}")
         }
+
+        // Selenium's remote upload rejects mixed separators, so hand it a
+        // canonical Windows path instead of joining with '/' and '\'.
+        String filePath = fixture.getCanonicalPath()
 
         // The file input is visually hidden behind its label. Making it visible
         // keeps Selenium's uploadFile deterministic.
@@ -126,5 +153,73 @@ class UnlistedBarcodeSteps {
         if (item.barcode != barcode) {
             KeywordUtil.markFailedAndStop("Expected the saved barcode ${barcode}, got '${item.barcode}'")
         }
+    }
+
+    @When('I save the unlisted product without a name')
+    def saveUnlistedProductWithoutName() {
+        WebUI.waitForElementClickable(findTestObject('Page_SmartPantry/button_Save product'), 10)
+        WebUI.click(findTestObject('Page_SmartPantry/button_Save product'))
+        WebUI.delay(1)
+    }
+
+    @Then('the manual entry form is still shown')
+    def manualEntryFormIsStillShown() {
+        String url = WebUI.getUrl()
+
+        if (!url.contains('/items/new/manual')) {
+            KeywordUtil.markFailedAndStop("The application left the manual entry form: ${url}")
+        }
+
+        WebUI.waitForElementVisible(byXpath("//h1[normalize-space() = 'Enter product']"), 10)
+    }
+
+    @When('I leave the manual entry form')
+    def leaveManualEntryForm() {
+        TestObject back = byXpath("//main[contains(@class,'entry')]//a[contains(@class,'back')]")
+
+        WebUI.waitForElementClickable(back, 10)
+        WebUI.click(back)
+        WebUI.waitForElementVisible(byXpath("//h1[normalize-space() = 'Add product']"), 10)
+    }
+
+    @Then('the pantry lists {string} in the {string} category with {string}')
+    def pantryListsProduct(String name, String category, String quantity) {
+        String row = "//table//tr[td[1][normalize-space() = '${name}']]"
+
+        WebUI.waitForElementVisible(byXpath(row), 10)
+
+        String actualCategory = WebUI.getText(byXpath(row + '/td[2]')).trim()
+        String actualQuantity = WebUI.getText(byXpath(row + '/td[3]')).trim()
+
+        if (actualCategory != category) {
+            KeywordUtil.markFailedAndStop("The pantry shows the category '${actualCategory}' for ${name}, expected ${category}")
+        }
+        if (!actualQuantity.contains(quantity)) {
+            KeywordUtil.markFailedAndStop("The pantry shows '${actualQuantity}' for ${name}, expected ${quantity}")
+        }
+    }
+
+    @Then('the pantry does not contain {string}')
+    def pantryDoesNotContain(String name) {
+        List items = pantryItems()
+
+        if (items.any { it.name == name }) {
+            KeywordUtil.markFailedAndStop("The pantry contains the product '${name}'")
+        }
+    }
+
+    private static List pantryItems() {
+        String raw = (WebUI.executeJavaScript(
+                "return localStorage.getItem('smartpantry:items');", null) ?: '[]').toString()
+
+        return (List) new JsonSlurper().parseText(raw)
+    }
+
+    private static TestObject byXpath(String xpath) {
+        TestObject object = new TestObject()
+
+        object.addProperty('xpath', ConditionType.EQUALS, xpath)
+
+        return object
     }
 }

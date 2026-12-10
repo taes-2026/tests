@@ -8,7 +8,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[normalize-space() = 'Limpar comprados']</value>
+         <value>//button[normalize-space() = 'Clear bought items']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
