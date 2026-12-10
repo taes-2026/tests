@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[(@type = 'button') and (position() = 1)]</value>
+         <value>//button[normalize-space() = 'Scan barcode']</value>
       </entry>
       <entry>
          <key>BASIC</key>
@@ -58,7 +58,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//*[(@type = 'button') and (position() = 1)]</value>
+      <value>//button[normalize-space() = 'Scan barcode']</value>
       <webElementGuid>b7132f21-b333-44b2-a2c2-cd5f2e07cd31</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -66,7 +66,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//*[(@type = 'button') and (position() = 1)]</value>
+      <value>//button[normalize-space() = 'Scan barcode']</value>
       <webElementGuid>df02c038-9cec-4346-8101-6f63da449695</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
