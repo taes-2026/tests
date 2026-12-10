@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <WebElementEntity>
    <description></description>
-   <name>div_Modo cozinha</name>
+   <name>div_Cook mode</name>
    <tag></tag>
    <elementGuidId>6179dc84-a8e0-473c-a590-d4540cd2d9f5</elementGuidId>
    <selectorCollection>
@@ -46,7 +46,7 @@
       <matchCondition>equals</matchCondition>
       <name>aria-label</name>
       <type>Main</type>
-      <value>Modo cozinha</value>
+      <value>Cook mode</value>
       <webElementGuid>63d48698-2962-4b61-a0b0-138a124ee2c5</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -66,3 +66,4 @@
       <webElementGuid>713dea69-0a07-4178-b84f-ac569a5b0ed9</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>
+

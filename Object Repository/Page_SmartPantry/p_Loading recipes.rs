@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <WebElementEntity>
    <description>Loading message shown while the recipe search is running.</description>
    <name>p_Loading recipes</name>
@@ -8,7 +8,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//p[contains(@class, 'status') and contains(normalize-space(), 'A carregar receitas')]</value>
+         <value>//p[contains(@class, 'status') and contains(normalize-space(), 'Loading recipes')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

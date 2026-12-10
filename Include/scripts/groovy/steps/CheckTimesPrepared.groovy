@@ -6,6 +6,7 @@ import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.util.KeywordUtil
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
 
+import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 
@@ -25,6 +26,97 @@ class CheckTimesPrepared {
 
     private static String recipeTitle = ''
 
+    @Given('the recipe catalogue has the Roasted Broccoli recipe')
+    def seedRecipeCatalogue() {
+        String resultsJson = '''[
+  {
+    "id": 658509,
+    "title": "Roasted Broccoli with Lemon and Garlic",
+    "image": "https://img.spoonacular.com/recipes/658509-312x231.jpg",
+    "imageType": "jpg",
+    "usedIngredients": [
+      { "id": 1, "name": "broccoli", "original": "1 head broccoli" }
+    ],
+    "missedIngredients": [
+      { "id": 2, "name": "lemon", "original": "1 lemon" },
+      { "id": 3, "name": "garlic", "original": "2 cloves garlic" },
+      { "id": 4, "name": "olive oil", "original": "2 tbsp olive oil" },
+      { "id": 5, "name": "salt", "original": "1 tsp salt" },
+      { "id": 6, "name": "pepper", "original": "1/2 tsp pepper" }
+    ],
+    "usedIngredientCount": 1,
+    "missedIngredientCount": 5
+  }
+]'''
+        String recipeJson = '''{
+  "id": 658509,
+  "title": "Roasted Broccoli with Lemon and Garlic",
+  "image": "https://img.spoonacular.com/recipes/658509-312x231.jpg",
+  "imageType": "jpg",
+  "servings": 4,
+  "readyInMinutes": 30,
+  "preparationMinutes": 10,
+  "cookingMinutes": 20,
+  "healthScore": 80,
+  "pricePerServing": 150,
+  "sourceName": "Test kitchen",
+  "sourceUrl": "https://example.com/roasted-broccoli",
+  "creditsText": "Test kitchen",
+  "summary": "Roasted broccoli with lemon and garlic.",
+  "instructions": "Roast the broccoli and finish with lemon and garlic.",
+  "cuisines": [],
+  "dishTypes": ["side dish"],
+  "diets": ["vegetarian", "vegan", "gluten free", "dairy free"],
+  "vegetarian": true,
+  "vegan": true,
+  "glutenFree": true,
+  "dairyFree": true,
+  "veryHealthy": true,
+  "cheap": true,
+  "veryPopular": false,
+  "extendedIngredients": [
+    { "id": 1, "name": "broccoli", "original": "1 head broccoli", "amount": 1, "unit": "head", "image": "" },
+    { "id": 2, "name": "lemon", "original": "1 lemon", "amount": 1, "unit": "", "image": "" },
+    { "id": 3, "name": "garlic", "original": "2 cloves garlic", "amount": 2, "unit": "cloves", "image": "" },
+    { "id": 4, "name": "olive oil", "original": "2 tbsp olive oil", "amount": 2, "unit": "tbsp", "image": "" },
+    { "id": 5, "name": "salt", "original": "1 tsp salt", "amount": 1, "unit": "tsp", "image": "" },
+    { "id": 6, "name": "pepper", "original": "1/2 tsp pepper", "amount": 0.5, "unit": "tsp", "image": "" }
+  ],
+  "analyzedInstructions": [
+    {
+      "name": "",
+      "steps": [
+        { "number": 1, "step": "Preheat the oven to 200 C." },
+        { "number": 2, "step": "Toss the broccoli with olive oil, salt and pepper." },
+        { "number": 3, "step": "Roast for 20 minutes." },
+        { "number": 4, "step": "Add the lemon and garlic before serving." }
+      ]
+    }
+  ],
+  "nutrition": { "nutrients": [] }
+}'''
+        String resultsPayload = resultsJson.getBytes('UTF-8').encodeBase64().toString()
+        String recipePayload = recipeJson.getBytes('UTF-8').encodeBase64().toString()
+
+        WebUI.executeJavaScript("""
+            (function () {
+                const results = JSON.parse(atob('${resultsPayload}'));
+                const recipe = JSON.parse(atob('${recipePayload}'));
+                const fetchedAt = new Date().toISOString();
+                const keys = [
+                    'addRecipeInformation=true&fillIngredients=true&number=20',
+                    'addRecipeInformation=true&fillIngredients=true&number=20&query=Roasted+Broccoli'
+                ];
+                const cache = {};
+                keys.forEach(function (key) {
+                    cache[key] = { fetchedAt: fetchedAt, results: results };
+                });
+                localStorage.setItem('smartpantry:recipeSearchCache', JSON.stringify(cache));
+                localStorage.setItem('smartpantry:cachedRecipes', JSON.stringify({ '658509': recipe }));
+            })();
+        """, null)
+    }
+
     @When('I remember the recipe title')
     def rememberRecipeTitle() {
         WebUI.waitForElementVisible(testObject('div_Detalhe da receita'), 15)
@@ -40,7 +132,7 @@ class CheckTimesPrepared {
         WebUI.waitForElementVisible(testObject('div_Preparation card'), 15)
 
         String label = normalized(WebUI.getText(testObject('strong_Preparation label')))
-        if (label != 'Ainda não preparada') {
+        if (label != 'Not prepared yet') {
             KeywordUtil.markFailedAndStop('The preparation card reads ' + label)
         }
 
@@ -50,7 +142,7 @@ class CheckTimesPrepared {
         }
 
         String hint = WebUI.getText(testObject('span_Preparation last')).trim()
-        if (!hint.contains('Conclui o modo cozinha')) {
+        if (!hint.contains('Finish cook mode')) {
             KeywordUtil.markFailedAndStop('The empty preparation card reads ' + hint)
         }
     }
@@ -69,7 +161,7 @@ class CheckTimesPrepared {
         WebUI.waitForElementVisible(testObject('p_Preparation note'), 10)
 
         String note = normalized(WebUI.getText(testObject('p_Preparation note')))
-        if (note != 'Esta é a primeira vez que preparas esta receita.') {
+        if (note != "This is the first time you've prepared this recipe.") {
             KeywordUtil.markFailedAndStop('The first preparation confirmation reads ' + note)
         }
     }
@@ -79,7 +171,7 @@ class CheckTimesPrepared {
         WebUI.waitForElementVisible(testObject('p_Preparation note'), 10)
 
         String note = normalized(WebUI.getText(testObject('p_Preparation note')))
-        if (note != 'Já preparaste esta receita 2 vezes.') {
+        if (note != "You've prepared this recipe 2 times.") {
             KeywordUtil.markFailedAndStop('The second preparation confirmation reads ' + note)
         }
     }
@@ -97,19 +189,23 @@ class CheckTimesPrepared {
     @Then('the recipe last preparation date is shown')
     def lastPreparationDateIsShown() {
         String text = normalized(WebUI.getText(testObject('span_Preparation last')))
-        if (!text.startsWith('Última preparação:')) {
+        if (!text.startsWith('Last prepared:')) {
             KeywordUtil.markFailedAndStop('The preparation card does not show the last preparation date: ' + text)
         }
-        if (!(text ==~ /Última preparação: \d{1,2} de \p{L}+ de \d{4}/)) {
+        if (!(text ==~ /Last prepared: \d{1,2} \p{L}+ \d{4}/)) {
             KeywordUtil.markFailedAndStop('The last preparation date reads ' + text)
         }
     }
 
     @Then('the recipe card shows {string}')
     def recipeCardShows(String expected) {
-        WebUI.waitForElementVisible(recipeCard(), 15)
+        List<WebElement> cards = WebUI.findWebElements(recipeCard(), 15)
+        if (cards == null || cards.isEmpty()) {
+            KeywordUtil.markFailedAndStop('The recipe card ' + recipeTitle + ' is not visible')
+        }
 
-        List<WebElement> badges = recipeCard().findElements(By.cssSelector('.stat-badge.prepared'))
+        WebElement card = cards.get(0)
+        List<WebElement> badges = card.findElements(By.cssSelector('.stat-badge.prepared'))
         if (badges.isEmpty()) {
             KeywordUtil.markFailedAndStop('The recipe card ' + recipeTitle + ' does not show a preparation badge')
         }
@@ -142,9 +238,14 @@ class CheckTimesPrepared {
     @Then('the saved recipe shows {string}')
     def savedRecipeShows(String expected) {
         WebUI.waitForElementVisible(testObject('h2_Receitas guardadas'), 15)
-        WebUI.waitForElementVisible(recipeCard(), 15)
 
-        List<WebElement> badges = recipeCard().findElements(By.cssSelector('.prep-badge'))
+        List<WebElement> cards = WebUI.findWebElements(recipeCard(), 15)
+        if (cards == null || cards.isEmpty()) {
+            KeywordUtil.markFailedAndStop('The saved recipe card ' + recipeTitle + ' is not visible')
+        }
+
+        WebElement card = cards.get(0)
+        List<WebElement> badges = card.findElements(By.cssSelector('.prep-badge'))
         if (badges.isEmpty()) {
             KeywordUtil.markFailedAndStop('The saved recipe ' + recipeTitle + ' does not show its preparation count')
         }
