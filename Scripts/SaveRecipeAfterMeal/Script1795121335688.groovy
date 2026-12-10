@@ -71,6 +71,10 @@ while (currentStep < totalSteps) {
 
 WebUI.click(findTestObject('Page_SmartPantry/button_Concluir refeicao'))
 
+WebUI.waitForElementClickable(findTestObject('Page_SmartPantry/button_Confirm consumed quantities'), 10)
+
+WebUI.click(findTestObject('Page_SmartPantry/button_Confirm consumed quantities'))
+
 WebUI.verifyElementPresent(findTestObject('Page_SmartPantry/h2_Refeicao concluida'), 10)
 
 WebUI.click(findTestObject('Page_SmartPantry/button_Guardar receita'))
