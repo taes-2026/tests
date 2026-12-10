@@ -14,7 +14,10 @@ import io.cucumber.java.en.When
  *
  * The dashboard header lists every stored profile in a select. Changing the
  * selection calls switchProfile(), which persists activeProfileId, and the
- * welcome text plus the diet badge must follow the newly active profile.
+ * welcome text, the diet badge and the recipe suggestions must follow the
+ * newly active profile. The steps also cover the settings side of the flow:
+ * a new profile becomes active, editing the active profile keeps it active
+ * and editing another profile does not steal the active flag.
  */
 class SwitchProfile {
 
@@ -29,13 +32,13 @@ class SwitchProfile {
     }
 
     @When('I open the new profile form')
-	def openNewProfileForm() {
-	    WebUI.waitForElementClickable(testObject('button_Definicoes'), 10)
-	    WebUI.click(testObject('button_Definicoes'))
-	    WebUI.waitForElementClickable(testObject('button_Novo perfil'), 10)
-	    WebUI.click(testObject('button_Novo perfil'))
-	    WebUI.waitForElementVisible(testObject('h1_Novo perfil'), 10)
-	}
+    def openNewProfileForm() {
+        openSettingsList()
+
+        WebUI.waitForElementClickable(testObject('button_Novo perfil'), 10)
+        WebUI.click(testObject('button_Novo perfil'))
+        WebUI.waitForElementVisible(testObject('h1_Novo perfil'), 10)
+    }
 
     @Then('the new profile form is empty')
     def newProfileFormIsEmpty() {
@@ -47,13 +50,34 @@ class SwitchProfile {
     }
 
     @When('I open the edit profile form')
-	def openEditProfileForm() {
-	    WebUI.waitForElementClickable(testObject('button_Definicoes'), 10)
-	    WebUI.click(testObject('button_Definicoes'))
-	    WebUI.waitForElementClickable(testObject('button_Editar perfil'), 10)
-	    WebUI.click(testObject('button_Editar perfil'))
-	    WebUI.waitForElementVisible(testObject('h1_Editar perfil'), 10)
-	}
+    def openEditProfileForm() {
+        openSettingsList()
+
+        WebUI.waitForElementClickable(testObject('button_Editar perfil'), 10)
+        WebUI.click(testObject('button_Editar perfil'))
+        WebUI.waitForElementVisible(testObject('h1_Editar perfil'), 10)
+    }
+
+    @When('I open the edit profile form for {string}')
+    def openEditProfileFormFor(String name) {
+        openSettingsList()
+
+        String quoted = quote(name)
+        boolean clicked = (WebUI.executeJavaScript(
+            "var rows = document.querySelectorAll('li.profile-item');" +
+            " for (var i = 0; i < rows.length; i++) {" +
+            "   var nameNode = rows[i].querySelector('.profile-name');" +
+            "   var text = nameNode && nameNode.childNodes[0] ? nameNode.childNodes[0].textContent.trim() : '';" +
+            "   if (text === " + quoted + ") { rows[i].querySelector('.btn-edit').click(); return true; }" +
+            " } return false;",
+            null) ?: false) as boolean
+
+        if (!clicked) {
+            KeywordUtil.markFailedAndStop('The settings list has no edit button for the profile ' + name)
+        }
+
+        WebUI.waitForElementVisible(testObject('h1_Editar perfil'), 10)
+    }
 
     @Then('the edit profile form is filled with {string} and the {string} diet')
     def editProfileFormIsFilled(String name, String diet) {
@@ -70,15 +94,18 @@ class SwitchProfile {
 
     @When('I change the profile name to {string} and save')
     def changeProfileNameAndSave(String name) {
+        WebUI.waitForElementVisible(testObject('input_Nome do perfil'), 10)
         WebUI.clearText(testObject('input_Nome do perfil'))
         WebUI.setText(testObject('input_Nome do perfil'), name)
         WebUI.waitForElementClickable(testObject('button_Guardar alteracoes'), 10)
         WebUI.click(testObject('button_Guardar alteracoes'))
-        WebUI.waitForElementVisible(testObject('h1_Dashboard title'), 15)
+        WebUI.waitForElementVisible(testObject('ul_Settings profile list'), 15)
     }
 
     @When('I select the {string} profile')
     def selectProfile(String name) {
+        WebUI.waitForElementVisible(testObject('select_Perfil'), 10)
+
         String value = profileValue(name)
 
         if (!value) {
@@ -142,13 +169,59 @@ class SwitchProfile {
         WebUI.delay(1)
     }
 
+    @When('I open the recipe suggestions')
+    def openRecipeSuggestions() {
+        WebUI.waitForElementClickable(testObject('button_Search recipes'), 10)
+        WebUI.click(testObject('button_Search recipes'))
+        WebUI.waitForElementVisible(testObject('p_Recipe profile hint'), 15)
+    }
+
+    @Then('the recipe suggestions are tailored to the {string} profile with the {string} diet')
+    def recipeSuggestionsFollowProfile(String name, String diet) {
+        TestObject hint = testObject('p_Recipe profile hint')
+
+        WebUI.waitForElementVisible(hint, 15)
+
+        String text = WebUI.getText(hint).trim()
+
+        if (!text.contains(name)) {
+            KeywordUtil.markFailedAndStop('The recipe suggestions mention ' + text + ', expected the profile ' + name)
+        }
+        if (!text.contains('(' + diet + ')')) {
+            KeywordUtil.markFailedAndStop('The recipe suggestions mention ' + text + ', expected the diet ' + diet)
+        }
+    }
+
     private static TestObject testObject(String name) {
         return findTestObject('Page_SmartPantry/' + name)
     }
 
+    private static void openSettingsList() {
+        if (!isSettingsPageOpen()) {
+            WebUI.waitForElementClickable(testObject('button_Definicoes'), 10)
+            WebUI.click(testObject('button_Definicoes'))
+        }
+
+        WebUI.waitForElementVisible(testObject('ul_Settings profile list'), 10)
+    }
+
+    private static boolean isSettingsPageOpen() {
+        return (WebUI.executeJavaScript(
+            "return document.querySelector('ul.profile-list') !== null;",
+            null) ?: false) as boolean
+    }
+
+    private static String quote(String value) {
+        return "'" + value.replace('\\', '\\\\').replace("'", "\\'") + "'"
+    }
+
     private static String selectedDiet() {
         return (WebUI.executeJavaScript(
-            "var select = document.querySelector('select'); return select ? select.value : '';",
+            "var labels = document.querySelectorAll('label');" +
+            " for (var i = 0; i < labels.length; i++) {" +
+            "   var select = labels[i].querySelector('select');" +
+            "   if (select && labels[i].textContent.indexOf('Diet') >= 0) { return select.value; }" +
+            " } return '';",
             null) ?: '').trim()
     }
 
@@ -173,10 +246,9 @@ class SwitchProfile {
     }
 
     private static String profileValue(String name) {
-        String quoted = "'" + name.replace('\\', '\\\\').replace("'", "\\'") + "'"
-
         return (WebUI.executeJavaScript(
-            "var option = Array.prototype.find.call(document.querySelectorAll('#profile-select option'), function (item) { return item.textContent.trim().indexOf(" + quoted + ") === 0; }); return option ? option.value : '';",
+            "var option = Array.prototype.find.call(document.querySelectorAll('#profile-select option'), function (item) { return item.textContent.trim().indexOf(" +
+            quote(name) + ") === 0; }); return option ? option.value : '';",
             null) ?: '').trim()
     }
 }
