@@ -7,6 +7,7 @@ import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.util.KeywordUtil
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
 
+import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 
@@ -21,13 +22,119 @@ import io.cucumber.java.en.When
  */
 class AdjustConsumedQuantities {
 
+    @Given('the pantry has 100 units of {string}')
+    def seedPantryItem(String name) {
+        String safeName = name.replace('\\', '\\\\').replace("'", "\\'")
+
+        WebUI.executeJavaScript("""
+            (function () {
+                const now = new Date();
+                const pad = function (n) { return String(n).padStart(2, '0'); };
+                const expiry = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 10);
+                const date = expiry.getFullYear() + '-' + pad(expiry.getMonth() + 1) + '-' + pad(expiry.getDate());
+                const item = {
+                    id: 'pantry-item-1',
+                    name: '${safeName}',
+                    category: 'other',
+                    quantity: 100,
+                    unit: 'unit',
+                    expirationDate: date,
+                    createdAt: now.toISOString(),
+                    updatedAt: now.toISOString()
+                };
+                localStorage.setItem('smartpantry:items', JSON.stringify([item]));
+            })();
+        """, null)
+    }
+
+    @Given('the recipe catalogue has a Carrot Soup recipe')
+    def seedRecipeCatalogue() {
+        String resultsJson = '''[
+  {
+    "id": 900001,
+    "title": "Carrot Soup",
+    "image": "https://img.spoonacular.com/recipes/900001-312x231.jpg",
+    "imageType": "jpg",
+    "usedIngredients": [
+      { "id": 1, "name": "carrots", "original": "1 carrot" }
+    ],
+    "missedIngredients": [
+      { "id": 2, "name": "onion", "original": "1 onion" },
+      { "id": 3, "name": "garlic", "original": "2 cloves garlic" },
+      { "id": 4, "name": "salt", "original": "1 tsp salt" }
+    ],
+    "usedIngredientCount": 1,
+    "missedIngredientCount": 3
+  }
+]'''
+        String recipeJson = '''{
+  "id": 900001,
+  "title": "Carrot Soup",
+  "image": "https://img.spoonacular.com/recipes/900001-312x231.jpg",
+  "imageType": "jpg",
+  "servings": 2,
+  "readyInMinutes": 25,
+  "preparationMinutes": 5,
+  "cookingMinutes": 20,
+  "healthScore": 70,
+  "pricePerServing": 120,
+  "sourceName": "Test kitchen",
+  "sourceUrl": "https://example.com/carrot-soup",
+  "creditsText": "Test kitchen",
+  "summary": "A simple carrot soup.",
+  "instructions": "Chop the carrots, simmer everything and serve.",
+  "cuisines": [],
+  "dishTypes": ["soup"],
+  "diets": ["vegetarian"],
+  "vegetarian": true,
+  "vegan": false,
+  "glutenFree": true,
+  "dairyFree": true,
+  "veryHealthy": true,
+  "cheap": true,
+  "veryPopular": false,
+  "extendedIngredients": [
+    { "id": 1, "name": "carrots", "original": "1 carrot", "amount": 1, "unit": "unit", "image": "" },
+    { "id": 2, "name": "onion", "original": "1 onion", "amount": 1, "unit": "unit", "image": "" },
+    { "id": 3, "name": "garlic", "original": "2 cloves garlic", "amount": 2, "unit": "cloves", "image": "" },
+    { "id": 4, "name": "salt", "original": "1 tsp salt", "amount": 1, "unit": "tsp", "image": "" }
+  ],
+  "analyzedInstructions": [
+    {
+      "name": "",
+      "steps": [
+        { "number": 1, "step": "Chop the carrots." },
+        { "number": 2, "step": "Simmer everything for 20 minutes." },
+        { "number": 3, "step": "Serve the soup." }
+      ]
+    }
+  ],
+  "nutrition": { "nutrients": [] }
+}'''
+        String resultsPayload = resultsJson.getBytes('UTF-8').encodeBase64().toString()
+        String recipePayload = recipeJson.getBytes('UTF-8').encodeBase64().toString()
+
+        WebUI.executeJavaScript("""
+            (function () {
+                const results = JSON.parse(atob('${resultsPayload}'));
+                const recipe = JSON.parse(atob('${recipePayload}'));
+                const fetchedAt = new Date().toISOString();
+                const key = 'addRecipeInformation=true&fillIngredients=true&includeIngredients=carrot&number=20&sort=max-used-ingredients';
+                const cache = {};
+                cache[key] = { fetchedAt: fetchedAt, results: results };
+                localStorage.setItem('smartpantry:recipeSearchCache', JSON.stringify(cache));
+                localStorage.setItem('smartpantry:cachedRecipes', JSON.stringify({ '900001': recipe }));
+            })();
+        """, null)
+    }
+
     @Then('I see the consumed quantities dialog')
     def seeDialog() {
         WebUI.waitForElementVisible(testObject('div_Consumed quantities dialog'), 15)
 
         String title = WebUI.getText(testObject('h2_Consumed quantities title')).trim()
 
-        if (title != 'Quantidades consumidas') {
+        if (title != 'Consumed quantities') {
             KeywordUtil.markFailedAndStop("The consumed quantities dialog shows the title '${title}'")
         }
     }
@@ -39,7 +146,7 @@ class AdjustConsumedQuantities {
         String text = WebUI.getText(
             byXpath(rowXpath(ingredient) + "//span[contains(@class,'stock')]")).trim()
 
-        if (!(text =~ /Na despensa:\s*${quantity}(?!\d)/)) {
+        if (!(text =~ /In your pantry:\s*${quantity}(?!\d)/)) {
             KeywordUtil.markFailedAndStop(
                 "The dialog shows the stock '${text}' for ${ingredient}, expected ${quantity}")
         }
