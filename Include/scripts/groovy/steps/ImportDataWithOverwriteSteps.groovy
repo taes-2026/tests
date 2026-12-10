@@ -30,15 +30,18 @@ class ImportDataWithOverwriteSteps {
 
 	@And('I confirm the overwrite')
 	def confirmOverwrite() {
-		WebUI.waitForAlert(5)
-		WebUI.acceptAlert()
+		// The current UI asks for the import mode in a dialog instead of a
+		// browser alert, so pick the destructive overwrite option.
+		WebUI.waitForElementClickable(findTestObject('Page_SmartPantry/button_Substituir overwrite'), 10)
+		WebUI.click(findTestObject('Page_SmartPantry/button_Substituir overwrite'))
+		WebUI.waitForElementNotPresent(findTestObject('Page_SmartPantry/div_Import mode dialog'), 10)
 	}
 
 	@Then('I should see the imported data')
 	def shouldSeeImportedData() {
-		// The application reloads the page after a successful import.
+		// The imported profile becomes active, so its name is shown on the dashboard.
 		TestObject importedProfile = new TestObject('Perfil Importado')
-		importedProfile.addProperty('xpath', ConditionType.EQUALS, "//*[contains(normalize-space(.), 'Perfil Importado')]")
+		importedProfile.addProperty('xpath', ConditionType.EQUALS, "//p[contains(@class, 'welcome-text')]//strong[normalize-space() = 'Perfil Importado']")
 		WebUI.waitForElementVisible(importedProfile, 15)
 
 		TestObject importedItem = new TestObject('Maçã')
