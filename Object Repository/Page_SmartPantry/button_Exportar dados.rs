@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>BASIC</key>
-         <value>//*[(text() = 'Exportar dados' or . = 'Exportar dados')]</value>
+         <value>//button[(text() = 'Export data' or . = 'Export data')]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -15,7 +15,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' secondary ') and (position() = 6)]</value>
+         <value>//button[normalize-space() = 'Export data']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
@@ -42,7 +42,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Exportar dados</value>
+      <value>Export data</value>
       <webElementGuid>99dcc004-b469-4db1-b097-91a786749b0e</webElementGuid>
    </webElementProperties>
    <webElementProperties>
@@ -58,7 +58,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' secondary ') and (position() = 6)]</value>
+      <value>//button[normalize-space() = 'Export data']</value>
       <webElementGuid>851ba010-d429-4380-961c-dadb7751a467</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -66,7 +66,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' secondary ') and (position() = 6)]</value>
+      <value>//button[normalize-space() = 'Export data']</value>
       <webElementGuid>a233777d-4a0f-41ac-85d8-f17c5e3fa2a1</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -74,7 +74,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[(text() = 'Exportar dados' or . = 'Exportar dados')]</value>
+      <value>//button[(text() = 'Export data' or . = 'Export data')]</value>
       <webElementGuid>ab27c2cc-e9f7-4c03-8b87-3f3c97b95641</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>
