@@ -51,7 +51,7 @@ class AdjustConsumedQuantities {
     def seedRecipeCatalogue() {
         String resultsJson = '''[
   {
-    "id": 900001,
+    "id": -1,
     "title": "Carrot Soup",
     "image": "https://img.spoonacular.com/recipes/900001-312x231.jpg",
     "imageType": "jpg",
@@ -68,7 +68,7 @@ class AdjustConsumedQuantities {
   }
 ]'''
         String recipeJson = '''{
-  "id": 900001,
+  "id": -1,
   "title": "Carrot Soup",
   "image": "https://img.spoonacular.com/recipes/900001-312x231.jpg",
   "imageType": "jpg",
@@ -123,7 +123,7 @@ class AdjustConsumedQuantities {
                 const cache = {};
                 cache[key] = { fetchedAt: fetchedAt, results: results };
                 localStorage.setItem('smartpantry:recipeSearchCache', JSON.stringify(cache));
-                localStorage.setItem('smartpantry:cachedRecipes', JSON.stringify({ '900001': recipe }));
+                localStorage.setItem('smartpantry:cachedRecipes', JSON.stringify({ '-1': recipe }));
             })();
         """, null)
     }
