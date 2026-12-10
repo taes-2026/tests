@@ -7,11 +7,11 @@ Feature: SMAR-46 Add missing ingredients to the shopping list
 
   Background:
     Given I start the application with a clean pantry in the "http://localhost:5173/" url
+    And I add the pantry item "Carrot" expiring in 1 days
 
   Scenario: Add the missing ingredients of a recipe to the shopping list
-    When I tap the Procurar receitas button
-    And I search the recipes for "soup"
-    And I open the first recipe in the results
+    When I open the recipes suggested by my pantry
+    And I open the first recipe suggestion
     Then I see the add missing ingredients button
     When I add the missing ingredients to the shopping list
     Then I see the shopping list confirmation
@@ -21,9 +21,8 @@ Feature: SMAR-46 Add missing ingredients to the shopping list
     And I close the browser
 
   Scenario: Adding the same recipe twice does not duplicate the ingredients
-    When I tap the Procurar receitas button
-    And I search the recipes for "soup"
-    And I open the first recipe in the results
+    When I open the recipes suggested by my pantry
+    And I open the first recipe suggestion
     Then I see the add missing ingredients button
     When I add the missing ingredients to the shopping list
     Then I see the shopping list confirmation
@@ -34,9 +33,8 @@ Feature: SMAR-46 Add missing ingredients to the shopping list
     And I close the browser
 
   Scenario: Manage the shopping list items
-    When I tap the Procurar receitas button
-    And I search the recipes for "soup"
-    And I open the first recipe in the results
+    When I open the recipes suggested by my pantry
+    And I open the first recipe suggestion
     Then I see the add missing ingredients button
     When I add the missing ingredients to the shopping list
     Then I see the shopping list confirmation
