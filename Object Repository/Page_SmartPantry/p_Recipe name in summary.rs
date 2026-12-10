@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//section[@aria-label = &apos;Resumo da refeição&apos;]//p[normalize-space() = &apos;${title}&apos;]</value>
+         <value>//section[@aria-label = &apos;Meal summary&apos;]//p[normalize-space() = &apos;${title}&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -38,7 +38,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//section[@aria-label = &apos;Resumo da refeição&apos;]//p[normalize-space() = &apos;${title}&apos;]</value>
+      <value>//section[@aria-label = &apos;Meal summary&apos;]//p[normalize-space() = &apos;${title}&apos;]</value>
       <webElementGuid>2c05965d-efdb-454d-9fea-2d022889807d</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

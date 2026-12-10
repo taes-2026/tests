@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//section[@aria-label = &apos;Resumo da refeição&apos;]//ul[contains(concat(' ', normalize-space(@class), ' '), ' ingredient-list ')]/li</value>
+         <value>//section[@aria-label = &apos;Meal summary&apos;]//ul[contains(concat(' ', normalize-space(@class), ' '), ' ingredient-list ')]/li</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -30,7 +30,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//section[@aria-label = &apos;Resumo da refeição&apos;]//ul[contains(concat(' ', normalize-space(@class), ' '), ' ingredient-list ')]/li</value>
+      <value>//section[@aria-label = &apos;Meal summary&apos;]//ul[contains(concat(' ', normalize-space(@class), ' '), ' ingredient-list ')]/li</value>
       <webElementGuid>734163ed-738c-46d2-bb71-f1c703ee3a4c</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

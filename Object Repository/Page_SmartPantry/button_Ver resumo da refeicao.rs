@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//button[contains(normalize-space(.), 'Resumo da refei')]</value>
+         <value>//button[normalize-space() = 'Meal summary']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
@@ -30,7 +30,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Ver resumo da refeição</value>
+      <value>Meal summary</value>
       <webElementGuid>fd9c70a7-4a2a-4d3a-a60c-9b7c92f2960f</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -38,7 +38,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//button[normalize-space() = 'Ver resumo da refeição']</value>
+      <value>//button[normalize-space() = 'Meal summary']</value>
       <webElementGuid>85938c2d-d71d-4640-b025-ecec42b4fb2b</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>
