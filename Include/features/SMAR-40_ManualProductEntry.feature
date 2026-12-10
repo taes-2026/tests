@@ -16,8 +16,8 @@
 #""
 ## (Comments)
 #Sample Feature Definition Template
-@tag
-Feature: Manual Entry When Camera Unavailable (US14)
+@SMAR-40
+Feature: SMAR-40 Manual entry when the camera is unavailable
 
   Scenario: Fallback to manual entry when barcode is not found
     Given I am on the product entry screen

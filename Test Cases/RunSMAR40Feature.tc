@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <TestCaseEntity>
-   <description>Validates manual product entry fallback when the device camera is unavailable or the product is not listed</description>
-   <name>ManualProductEntry</name>
+   <description>Runs the SMAR-40 manual product entry BDD feature.</description>
+   <name>RunSMAR40Feature</name>
    <tag></tag>
    <integratedEntity>
       <productName>TESTOPS</productName>
