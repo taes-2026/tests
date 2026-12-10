@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[normalize-space() = &apos;Guardar receita&apos;]</value>
+         <value>//button[normalize-space() = &apos;Save recipe&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -30,7 +30,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Guardar receita</value>
+      <value>Save recipe</value>
       <webElementGuid>9c3b6d1e-2a4f-4a55-9c9a-6f8a4b2d3e77</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -38,7 +38,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//button[normalize-space() = &apos;Guardar receita&apos;]</value>
+      <value>//button[normalize-space() = &apos;Save recipe&apos;]</value>
       <webElementGuid>4d5e6f70-8a9b-4c1d-b2e3-5f6a7b8c9d01</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>
