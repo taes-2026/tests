@@ -2,6 +2,7 @@ package steps
 
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
 
+import com.kms.katalon.core.testobject.ConditionType
 import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.util.KeywordUtil
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
@@ -18,10 +19,12 @@ import org.openqa.selenium.WebElement
 /**
  * SMAR-43 - ingredient overlap in the recipe suggestions.
  *
- * RecipesView enriches every search result with calculateRecipeOverlap() and
- * sorts the cards so that recipes using expiring pantry items come first.
- * RecipeDetailModal shows the same calculation with one badge per ingredient:
- * "A expirar", "Em stock" or "Em falta".
+ * RecipesView enriches every suggestion with calculateRecipeOverlap() and sorts
+ * the cards so that recipes using expiring pantry items come first. The card
+ * badge is the overlap percentage, the stats show how many ingredients are in
+ * stock and how many are missing, and RecipeDetailModal repeats the same
+ * calculation with one badge per ingredient: "Expiring", "In stock" or
+ * "Missing".
  */
 class CheckIngredientOverlap {
 
@@ -45,6 +48,15 @@ class CheckIngredientOverlap {
         WebUI.waitForElementVisible(testObject('h1_Dashboard title'), 15)
     }
 
+    @When('I open the recipes suggested by my pantry')
+    def openPantryRecipeSuggestions() {
+        TestObject searchRecipes = byXpath("//button[normalize-space() = 'Search recipes']")
+
+        WebUI.waitForElementClickable(searchRecipes, 10)
+        WebUI.click(searchRecipes)
+        WebUI.waitForElementClickable(testObject('recipe_card'), 30)
+    }
+
     @Then('the recipe cards show overlap percentages and stock counts')
     def cardsShowOverlap() {
         List<WebElement> cards = recipeCards()
@@ -60,10 +72,7 @@ class CheckIngredientOverlap {
                 KeywordUtil.markFailedAndStop('A recipe card does not show an overlap percentage badge')
             }
 
-            String badge = badges.get(0).getText().trim()
-            if (!(badge ==~ OVERLAP_PATTERN)) {
-                KeywordUtil.markFailedAndStop('The overlap badge reads ' + badge + ', expected a percentage')
-            }
+            int overlap = percentage(badges.get(0).getText().trim())
 
             List<WebElement> stats = card.findElements(By.cssSelector('.card-stats'))
             if (stats.isEmpty()) {
@@ -71,11 +80,21 @@ class CheckIngredientOverlap {
             }
 
             String statsText = stats.get(0).getText().trim()
-            if (!(statsText ==~ /(?s).*(\d+)\s+em stock.*/)) {
-                KeywordUtil.markFailedAndStop('The recipe card stats read ' + statsText + ', expected an "em stock" count')
+            int inStock = stockCount(statsText)
+            int missing = missingCount(statsText)
+
+            if (inStock < 1) {
+                KeywordUtil.markFailedAndStop('The recipe card stats read ' + statsText + ', expected at least one ingredient in stock')
             }
-            if (statsText ==~ /(?s).*\d+\s+em falta.*/) {
+            if (missing > 0) {
                 foundMissing = true
+            }
+
+            int expected = (int) Math.round(inStock * 100.0 / (inStock + missing))
+            if (overlap != expected) {
+                KeywordUtil.markFailedAndStop(
+                    'The recipe card shows ' + overlap + '% but ' + inStock + ' of ' + (inStock + missing) +
+                    ' ingredients are in stock (' + expected + '%)')
             }
         }
 
@@ -128,7 +147,7 @@ class CheckIngredientOverlap {
 
         WebElement first = cards.get(0)
         List<WebElement> badges = first.findElements(By.cssSelector('.card-expiring-badge'))
-        if (badges.isEmpty() || badges.get(0).getText().trim() != 'A expirar') {
+        if (badges.isEmpty() || badges.get(0).getText().trim() != 'Expiring') {
             KeywordUtil.markFailedAndStop('The first recipe card is not marked as using expiring ingredients')
         }
 
@@ -138,26 +157,37 @@ class CheckIngredientOverlap {
         }
 
         String text = info.get(0).getText().trim()
-        if (!text.contains('Aproveita:') || !text.contains('Carrot')) {
+        if (!text.contains('Use up:') || !text.contains('Carrot')) {
             KeywordUtil.markFailedAndStop('The first recipe card expiring hint reads ' + text)
         }
+    }
+
+    @When('I open the first recipe suggestion')
+    def openFirstRecipeCard() {
+        WebUI.waitForElementClickable(testObject('recipe_card'), 20)
+        WebUI.click(testObject('recipe_card'))
+        WebUI.waitForElementVisible(testObject('div_Overlap card'), 20)
+    }
+
+    @When('I close the recipe card')
+    def closeFirstRecipeCard() {
+        WebUI.waitForElementClickable(testObject('button_Fechar detalhe'), 10)
+        WebUI.click(testObject('button_Fechar detalhe'))
+        WebUI.waitForElementNotPresent(testObject('div_Detalhe da receita'), 10)
     }
 
     @Then('I see the recipe overlap details')
     def seeOverlapDetails() {
         WebUI.waitForElementVisible(testObject('div_Overlap card'), 15)
 
-        String percentageText = WebUI.getText(testObject('span_Overlap pct')).trim()
-        if (!(percentageText ==~ OVERLAP_PATTERN)) {
-            KeywordUtil.markFailedAndStop('The detail overlap badge reads ' + percentageText)
-        }
+        int percentage = percentage(WebUI.getText(testObject('span_Overlap pct')).trim())
 
         String overlapText = WebUI.getText(testObject('div_Overlap text')).trim()
-        if (!overlapText.contains('Correspondência da despensa')) {
+        if (!overlapText.contains('ingredients in stock')) {
             KeywordUtil.markFailedAndStop('The detail overlap card reads ' + overlapText)
         }
 
-        def matcher = (overlapText =~ /(\d+) de (\d+) ingredientes em stock/)
+        def matcher = (overlapText =~ /(\d+) of (\d+) ingredients in stock/)
         if (!matcher.find()) {
             KeywordUtil.markFailedAndStop('The detail overlap card does not report the stock counts: ' + overlapText)
         }
@@ -173,9 +203,14 @@ class CheckIngredientOverlap {
             KeywordUtil.markFailedAndStop("The recipe reports ${inStock} in stock and ${missing} missing out of ${total}")
         }
 
+        int expected = (int) Math.round(inStock * 100.0 / total)
+        if (percentage != expected) {
+            KeywordUtil.markFailedAndStop("The detail badge shows ${percentage}% but ${inStock} of ${total} ingredients are in stock (${expected}%)")
+        }
+
         WebUI.verifyElementPresent(testObject('span_Expiring pill'), 10)
-        String expiringPill = WebUI.getText(testObject('span_Expiring pill')).trim()
-        if (!expiringPill.contains('a expirar')) {
+        String expiringPill = WebUI.getText(testObject('span_Expiring pill')).trim().toLowerCase()
+        if (!expiringPill.contains('expiring')) {
             KeywordUtil.markFailedAndStop('The expiring pill reads ' + expiringPill)
         }
 
@@ -196,13 +231,13 @@ class CheckIngredientOverlap {
 
             String label = badges.get(0).getText().trim()
             switch (label) {
-                case 'A expirar':
+                case 'Expiring':
                     expiring++
                     break
-                case 'Em stock':
+                case 'In stock':
                     stocked++
                     break
-                case 'Em falta':
+                case 'Missing':
                     missingRows++
                     break
                 default:
@@ -214,7 +249,7 @@ class CheckIngredientOverlap {
             KeywordUtil.markFailedAndStop('No ingredient is marked as expiring although Carrot expires in 1 day')
         }
         if (stocked < 1) {
-            KeywordUtil.markFailedAndStop('No ingredient is marked as "Em stock"; the seeded pantry should match several ingredients')
+            KeywordUtil.markFailedAndStop('No ingredient is marked as "In stock"; the seeded pantry should match several ingredients')
         }
         if (missingRows != missing) {
             KeywordUtil.markFailedAndStop("The details show ${missingRows} missing ingredients, the summary reports ${missing}")
@@ -226,6 +261,14 @@ class CheckIngredientOverlap {
 
     private static TestObject testObject(String name) {
         return findTestObject('Page_SmartPantry/' + name)
+    }
+
+    private static TestObject byXpath(String xpath) {
+        TestObject object = new TestObject()
+
+        object.addProperty('xpath', ConditionType.EQUALS, xpath)
+
+        return object
     }
 
     private static List<WebElement> recipeCards() {
@@ -257,8 +300,14 @@ class CheckIngredientOverlap {
         return Integer.parseInt(matcher.group(1))
     }
 
+    private static int stockCount(String stats) {
+        def matcher = (stats =~ /(\d+)\s+in stock/)
+
+        return matcher.find() ? Integer.parseInt(matcher.group(1)) : 0
+    }
+
     private static int missingCount(String stats) {
-        def matcher = (stats =~ /(\d+)\s+em falta/)
+        def matcher = (stats =~ /(\d+)\s+missing/)
 
         return matcher.find() ? Integer.parseInt(matcher.group(1)) : 0
     }
@@ -277,3 +326,4 @@ class CheckIngredientOverlap {
         return Integer.parseInt(matcher.group(1))
     }
 }
+
