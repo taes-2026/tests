@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[normalize-space() = &apos;Receitas guardadas&apos;]</value>
+         <value>//button[normalize-space() = &apos;Saved recipes&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -38,7 +38,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Receitas guardadas</value>
+      <value>Saved recipes</value>
       <webElementGuid>fcef2552-2a60-4dd8-b398-687d6024ff05</webElementGuid>
    </webElementProperties>
    <webElementProperties>
@@ -54,7 +54,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//button[normalize-space() = &apos;Receitas guardadas&apos;]</value>
+      <value>//button[normalize-space() = &apos;Saved recipes&apos;]</value>
       <webElementGuid>e3dc2cc1-b4a8-419d-8d9c-00c00246601e</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -62,7 +62,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//button[normalize-space() = &apos;Receitas guardadas&apos;]</value>
+      <value>//button[normalize-space() = &apos;Saved recipes&apos;]</value>
       <webElementGuid>9c94f94c-d81c-44d3-96a5-9af061c91e41</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -70,7 +70,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[(text() = 'Receitas guardadas' or . = 'Receitas guardadas')]</value>
+      <value>//button[(text() = 'Saved recipes' or . = 'Saved recipes')]</value>
       <webElementGuid>59ab343f-85c6-4985-a269-926a79ec8fa4</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

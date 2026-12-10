@@ -7,11 +7,11 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[(@type = 'button') and (position() = 1)]</value>
+         <value>//button[normalize-space() = 'Scan barcode']</value>
       </entry>
       <entry>
          <key>BASIC</key>
-         <value>//*[@type = 'button' and (text() = 'Digitalizar código de barras' or . = 'Digitalizar código de barras')]</value>
+         <value>//button[@type = 'button' and (text() = 'Scan barcode' or . = 'Scan barcode')]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -42,7 +42,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Digitalizar código de barras</value>
+      <value>Scan barcode</value>
       <webElementGuid>44837512-e859-4540-bc41-f1007e556f77</webElementGuid>
    </webElementProperties>
    <webElementProperties>
@@ -58,7 +58,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//*[(@type = 'button') and (position() = 1)]</value>
+      <value>//button[normalize-space() = 'Scan barcode']</value>
       <webElementGuid>b7132f21-b333-44b2-a2c2-cd5f2e07cd31</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -66,7 +66,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//*[(@type = 'button') and (position() = 1)]</value>
+      <value>//button[normalize-space() = 'Scan barcode']</value>
       <webElementGuid>df02c038-9cec-4346-8101-6f63da449695</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -74,7 +74,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[@type = 'button' and (text() = 'Digitalizar código de barras' or . = 'Digitalizar código de barras')]</value>
+      <value>//button[@type = 'button' and (text() = 'Scan barcode' or . = 'Scan barcode')]</value>
       <webElementGuid>06a0671a-4bd1-437c-bba4-9bfe2935c064</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

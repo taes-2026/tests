@@ -20,7 +20,7 @@ class ExportAppDataSteps {
 		WebUI.waitForElementVisible(findTestObject('Page_SmartPantry/p_Dados exportados'), 10)
 		WebUI.verifyMatch(
 			WebUI.getText(findTestObject('Page_SmartPantry/p_Dados exportados')).trim(),
-			'Dados exportados para .*\\.json\\.',
+			'Data exported to .*\\.json\\.',
 			true
 		)
 	}

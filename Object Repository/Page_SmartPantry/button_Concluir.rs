@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[normalize-space() = &apos;Concluir&apos;]</value>
+         <value>//button[normalize-space() = &apos;Done&apos;]</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -46,7 +46,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Concluir</value>
+      <value>Done</value>
       <webElementGuid>be65b501-7eb4-4873-9b06-5ea679150e4f</webElementGuid>
    </webElementProperties>
    <webElementProperties>
@@ -62,7 +62,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//button[normalize-space() = &apos;Concluir&apos;]</value>
+      <value>//button[normalize-space() = &apos;Done&apos;]</value>
       <webElementGuid>c437da99-00bd-41b4-9118-7f4c71caee30</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -70,7 +70,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//button[normalize-space() = &apos;Concluir&apos;]</value>
+      <value>//button[normalize-space() = &apos;Done&apos;]</value>
       <webElementGuid>a3aaee57-1e6b-4906-929f-9d2d11b4a218</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -78,7 +78,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[@type = 'button' and normalize-space() = &apos;Concluir&apos;]</value>
+      <value>//button[@type = 'button' and normalize-space() = &apos;Done&apos;]</value>
       <webElementGuid>1ae511b0-4522-416b-9fb7-53bacbd1a7d9</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

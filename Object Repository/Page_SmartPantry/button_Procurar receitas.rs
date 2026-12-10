@@ -7,15 +7,15 @@
    <selectorCollection>
       <entry>
          <key>CSS</key>
-         <value>.recipe:nth-child(3)</value>
+         <value>button.recipe</value>
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' recipe ') and (position() = 3)]</value>
+         <value>//button[normalize-space() = 'Search recipes']</value>
       </entry>
       <entry>
          <key>BASIC</key>
-         <value>//*[(text() = 'Procurar receitas' or . = 'Procurar receitas')]</value>
+         <value>//button[(text() = 'Search recipes' or . = 'Search recipes')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
@@ -42,7 +42,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Procurar receitas</value>
+      <value>Search recipes</value>
       <webElementGuid>f7aa0c25-504e-4a41-88c9-31afca4cdfaa</webElementGuid>
    </webElementProperties>
    <webElementProperties>
@@ -58,7 +58,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' recipe ') and (position() = 3)]</value>
+      <value>//button[normalize-space() = 'Search recipes']</value>
       <webElementGuid>6649dbc1-7fd1-4ba8-b249-bf1ef85afd73</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -66,7 +66,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' recipe ') and (position() = 3)]</value>
+      <value>//button[normalize-space() = 'Search recipes']</value>
       <webElementGuid>749dd8da-aaf8-4710-b004-e2be758e3a25</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -74,7 +74,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[(text() = 'Procurar receitas' or . = 'Procurar receitas')]</value>
+      <value>//button[(text() = 'Search recipes' or . = 'Search recipes')]</value>
       <webElementGuid>3c48c6fe-5f16-4127-ad94-8e6e72c8b65a</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

@@ -11,11 +11,11 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' add ') and (position() = 1)]</value>
+         <value>//button[normalize-space() = 'Add product']</value>
       </entry>
       <entry>
          <key>BASIC</key>
-         <value>//*[(text() = 'Adicionar produto' or . = 'Adicionar produto')]</value>
+         <value>//button[(text() = 'Add product' or . = 'Add product')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
@@ -42,7 +42,7 @@
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Adicionar produto</value>
+      <value>Add product</value>
       <webElementGuid>f115e70e-3fd5-4b38-a8e6-d2c874d32997</webElementGuid>
    </webElementProperties>
    <webElementProperties>
@@ -58,7 +58,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' add ') and (position() = 1)]</value>
+      <value>//button[normalize-space() = 'Add product']</value>
       <webElementGuid>81c5a9dd-1add-45f1-b5e8-1872247332e9</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
@@ -66,7 +66,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' add ') and (position() = 1)]</value>
+      <value>//button[normalize-space() = 'Add product']</value>
       <webElementGuid>d907993b-ff34-4614-acc7-90e38b961ce3</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
@@ -74,7 +74,7 @@
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[(text() = 'Adicionar produto' or . = 'Adicionar produto')]</value>
+      <value>//button[(text() = 'Add product' or . = 'Add product')]</value>
       <webElementGuid>2d5b51b0-eb8f-41d6-85ae-aff0dee1dafb</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>

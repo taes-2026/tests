@@ -16,6 +16,7 @@ Feature: SMAR-63 Save a recipe after finishing a meal
     And I tap the Começar a cozinhar button
     And I go to the last step of the cooking guide
     And I tap the Concluir refeição button in the cooking guide
+    And I confirm the consumed quantities
     Then I see the meal summary
     When I tap the Guardar receita button
     Then I see the recipe saved confirmation
@@ -33,6 +34,7 @@ Feature: SMAR-63 Save a recipe after finishing a meal
     And I tap the Começar a cozinhar button
     And I go to the last step of the cooking guide
     And I tap the Concluir refeição button in the cooking guide
+    And I confirm the consumed quantities
     Then I see the meal summary
     When I close the meal summary
     And I close the recipe details
