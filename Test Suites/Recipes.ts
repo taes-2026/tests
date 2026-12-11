@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <TestSuiteEntity>
-   <description>Recipe search, profile restrictions, expiring items and cook mode (SMAR-31, SMAR-33, SMAR-44, SMAR-56)</description>
+   <description>Recipe search, profile restrictions, expiring items, cook mode, offline recipes and meal summary (SMAR-31, SMAR-33, SMAR-44, SMAR-51, SMAR-56, SMAR-59, SMAR-63)</description>
    <name>Recipes</name>
    <tag></tag>
    <isRerun>false</isRerun>
@@ -33,10 +33,31 @@
       <usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel>
    </testCaseLink>
    <testCaseLink>
+      <guid>5d962d98-25c8-4918-90f9-a15b8515b081</guid>
+      <isReuseDriver>false</isReuseDriver>
+      <isRun>true</isRun>
+      <testCaseId>Test Cases/RunSMAR51Feature</testCaseId>
+      <usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel>
+   </testCaseLink>
+   <testCaseLink>
       <guid>db8771d8-396c-49f8-bb8f-a41a77626da4</guid>
       <isReuseDriver>false</isReuseDriver>
       <isRun>true</isRun>
       <testCaseId>Test Cases/RunSMAR56Feature</testCaseId>
+      <usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel>
+   </testCaseLink>
+   <testCaseLink>
+      <guid>fd9be0fc-164a-405c-b9e1-e0705157fb3e</guid>
+      <isReuseDriver>false</isReuseDriver>
+      <isRun>true</isRun>
+      <testCaseId>Test Cases/RunSMAR59Feature</testCaseId>
+      <usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel>
+   </testCaseLink>
+   <testCaseLink>
+      <guid>fdec5532-ff4b-4136-8397-12a26ce07a3d</guid>
+      <isReuseDriver>false</isReuseDriver>
+      <isRun>true</isRun>
+      <testCaseId>Test Cases/RunSMAR63Feature</testCaseId>
       <usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel>
    </testCaseLink>
 </TestSuiteEntity>

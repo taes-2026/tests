@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <TestSuiteEntity>
-   <description>Pantry items, expiring items and pantry update after a meal (SMAR-13, SMAR-19, SMAR-61)</description>
+   <description>Pantry items, manual entry, item editing and pantry update after a meal (SMAR-13, SMAR-19, SMAR-38, SMAR-40, SMAR-61)</description>
    <name>Pantry</name>
    <tag></tag>
    <isRerun>false</isRerun>
@@ -23,6 +23,20 @@
       <isReuseDriver>false</isReuseDriver>
       <isRun>true</isRun>
       <testCaseId>Test Cases/RunSMAR19Feature</testCaseId>
+      <usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel>
+   </testCaseLink>
+   <testCaseLink>
+      <guid>b3df0e05-6602-4c1b-a792-3777580f889f</guid>
+      <isReuseDriver>false</isReuseDriver>
+      <isRun>true</isRun>
+      <testCaseId>Test Cases/RunSMAR38Feature</testCaseId>
+      <usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel>
+   </testCaseLink>
+   <testCaseLink>
+      <guid>ae689abe-d9b1-4ec1-965d-427b15b4b6fc</guid>
+      <isReuseDriver>false</isReuseDriver>
+      <isRun>true</isRun>
+      <testCaseId>Test Cases/RunSMAR40Feature</testCaseId>
       <usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel>
    </testCaseLink>
    <testCaseLink>
