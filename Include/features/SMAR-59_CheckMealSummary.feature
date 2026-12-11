@@ -14,6 +14,7 @@ Feature: SMAR-59 Check the meal summary
     And I open the "Red Kidney Bean Jambalaya" recipe in the results
     And I tap the Ver resumo da refeição button
     Then I see the meal summary for "Red Kidney Bean Jambalaya"
+    And the meal summary lists the servings, ingredients and nutrition
     When I close the meal summary dialog
     Then I do not see the meal summary dialog
     And I close the browser
