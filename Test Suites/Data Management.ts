@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <TestSuiteEntity>
-   <description>Exporting and importing app data (SMAR-66, SMAR-67, SMAR-68)</description>
+   <description>Exporting and importing app data (SMAR-66, 67, 68)</description>
    <name>Data Management</name>
    <tag></tag>
    <isRerun>false</isRerun>
