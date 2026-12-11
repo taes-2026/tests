@@ -50,6 +50,12 @@ class ImportDataWithOverwriteSteps {
 
 		WebUI.verifyTextPresent('Perfil Importado', false, FailureHandling.STOP_ON_FAILURE)
 		WebUI.verifyTextPresent('Maçã', false, FailureHandling.STOP_ON_FAILURE)
+	}
+
+	@Then('I should not see the previous data')
+	def shouldNotSeePreviousData() {
+		// Overwrite mode replaces the whole backup, so the profile created in the
+		// Background must no longer be visible on the dashboard.
 		WebUI.verifyTextNotPresent('Teste', false, FailureHandling.STOP_ON_FAILURE)
 	}
 }

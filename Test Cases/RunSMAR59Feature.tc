@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Runs the SMAR-59 check meal summary BDD feature.</description>
+   <name>RunSMAR59Feature</name>
+   <tag></tag>
+   <comment></comment>
+   <origin>STUDIOASSIST</origin>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>f3a20fa2-17f0-4bed-8b81-bc50e1d36a14</testCaseGuid>
+</TestCaseEntity>

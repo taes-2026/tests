@@ -6,6 +6,7 @@ import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
 
 import io.cucumber.java.en.And
+import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 
@@ -18,6 +19,33 @@ class SaveRecipeAfterMeal {
     @And('I clear the saved recipes')
     def clearSavedRecipes() {
         WebUI.executeJavaScript("localStorage.removeItem('smartpantry:bookmarks')", null)
+        WebUI.refresh()
+        WebUI.waitForElementClickable(testObject('button_Procurar receitas'), 10)
+    }
+
+    @Given('I have the {string} recipe saved')
+    def seedSavedRecipe(String title) {
+        String safeTitle = title.replace('\\', '\\\\').replace("'", "\\'")
+
+        WebUI.executeJavaScript("""
+            (function () {
+                const key = 'smartpantry:bookmarks';
+                const bookmarks = JSON.parse(localStorage.getItem(key) || '[]');
+
+                if (!bookmarks.some(function (bookmark) { return bookmark.title === '${safeTitle}'; })) {
+                    bookmarks.push({
+                        id: 900001,
+                        title: '${safeTitle}',
+                        image: '',
+                        collectionIds: [],
+                        createdAt: new Date().toISOString()
+                    });
+                }
+
+                localStorage.setItem(key, JSON.stringify(bookmarks));
+            })();
+        """, null)
+
         WebUI.refresh()
         WebUI.waitForElementClickable(testObject('button_Procurar receitas'), 10)
     }

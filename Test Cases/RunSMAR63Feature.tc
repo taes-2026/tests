@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Runs the SMAR-63 save recipe after meal BDD feature.</description>
+   <name>RunSMAR63Feature</name>
+   <tag></tag>
+   <comment></comment>
+   <origin>STUDIOASSIST</origin>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>104bffdc-a18d-46d8-9333-c38223f6f4b9</testCaseGuid>
+</TestCaseEntity>

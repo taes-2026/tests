@@ -28,6 +28,7 @@ Feature: SMAR-63 Save a recipe after finishing a meal
     And I close the browser
 
   Scenario: Skip saving and keep the saved recipes unchanged
+    Given I have the "Garlicky Kale" recipe saved
     When I tap the Procurar receitas button
     And I search for "Roasted Broccoli" recipes
     And I open the "Roasted Broccoli with Lemon and Garlic" recipe in the results
@@ -41,4 +42,5 @@ Feature: SMAR-63 Save a recipe after finishing a meal
     And I go back to the dashboard
     And I tap the Receitas guardadas button
     Then I do not see the "Roasted Broccoli with Lemon and Garlic" recipe in saved recipes
+    And I see the "Garlicky Kale" recipe in saved recipes
     And I close the browser
